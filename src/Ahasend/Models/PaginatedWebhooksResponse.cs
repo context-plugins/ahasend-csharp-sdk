@@ -1,0 +1,62 @@
+using System;
+using System.Collections.Generic;
+using System.Text.Json.Serialization;
+using Ahasend.Core.Extensions;
+using Ahasend.Core.Models;
+
+namespace Ahasend.Models;
+
+public record PaginatedWebhooksResponse
+{
+    /// <summary>
+    /// Object type identifier
+    /// </summary>
+    [JsonPropertyName("object")]
+    public string Object { get; } = "list";
+
+    /// <summary>
+    /// Array of webhooks
+    /// </summary>
+    [JsonPropertyName("data")]
+    public required IReadOnlyList<Webhook> Data
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
+
+    [JsonPropertyName("pagination")]
+    public required PaginationInfo Pagination
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
+
+    [JsonExtensionData]
+    public AdditionalProperties AdditionalProperties { get; init; } = [];
+
+    public virtual bool Equals(PaginatedWebhooksResponse? other)
+    {
+        if (ReferenceEquals(this, other))
+            return true;
+
+        if (other is null || EqualityContract != other.EqualityContract)
+            return false;
+
+        return Object.ValueEquals(other.Object)
+            && Data.ValueEquals(other.Data)
+            && Pagination.ValueEquals(other.Pagination)
+            && AdditionalProperties.ValueEquals(other.AdditionalProperties);
+    }
+
+    public override int GetHashCode()
+    {
+        var hash = new HashCode();
+        hash.Add(EqualityContract);
+        hash.AddValue(Object);
+        hash.AddValue(Data);
+        hash.AddValue(Pagination);
+        hash.AddValue(AdditionalProperties);
+
+        return hash.ToHashCode();
+    }
+}
