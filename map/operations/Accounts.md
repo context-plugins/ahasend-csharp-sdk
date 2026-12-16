@@ -12,6 +12,7 @@ Accessor: `client.Accounts` · Source: `src/Ahasend/Api/Accounts.cs` · 5 operat
 - **Signature**: `AddAccountMember(AddAccountMemberRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `AccountId`, `Body`
 - **Returns**: `UserAccount`
+- **Result**: `Task<ApiResult<UserAccount, AddAccountMemberError>> AddAccountMemberAsResult(AddAccountMemberRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<AddAccountMemberError>` — **Case A (typed)**
 - **Error accessors**: `TryGetErrorResponseModel([NotNullWhen(true)] out ErrorResponseModel? value)` [400, 401, 403, 409, 422, 500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -29,6 +30,7 @@ Accessor: `client.Accounts` · Source: `src/Ahasend/Api/Accounts.cs` · 5 operat
 - **Signature**: `GetAccount(GetAccountRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `AccountId`
 - **Returns**: `Account`
+- **Result**: `Task<ApiResult<Account, GetAccountError>> GetAccountAsResult(GetAccountRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<GetAccountError>` — **Case A (typed)**
 - **Error accessors**: `TryGetErrorResponseModel([NotNullWhen(true)] out ErrorResponseModel? value)` [400, 401, 403, 404, 500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -45,6 +47,7 @@ Accessor: `client.Accounts` · Source: `src/Ahasend/Api/Accounts.cs` · 5 operat
 - **Signature**: `GetAccountMembers(GetAccountMembersRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `AccountId`
 - **Returns**: `AccountMembersResponse`
+- **Result**: `Task<ApiResult<AccountMembersResponse, GetAccountMembersError>> GetAccountMembersAsResult(GetAccountMembersRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<GetAccountMembersError>` — **Case A (typed)**
 - **Error accessors**: `TryGetErrorResponseModel([NotNullWhen(true)] out ErrorResponseModel? value)` [400, 401, 403, 500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -61,6 +64,7 @@ Accessor: `client.Accounts` · Source: `src/Ahasend/Api/Accounts.cs` · 5 operat
 - **Signature**: `RemoveAccountMember(RemoveAccountMemberRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `AccountId`, `UserId`
 - **Returns**: `SuccessResponse`
+- **Result**: `Task<ApiResult<SuccessResponse, RemoveAccountMemberError>> RemoveAccountMemberAsResult(RemoveAccountMemberRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<RemoveAccountMemberError>` — **Case A (typed)**
 - **Error accessors**: `TryGetErrorResponseModel([NotNullWhen(true)] out ErrorResponseModel? value)` [400, 401, 403, 404, 500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -77,6 +81,7 @@ Accessor: `client.Accounts` · Source: `src/Ahasend/Api/Accounts.cs` · 5 operat
 - **Signature**: `UpdateAccount(UpdateAccountOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `AccountId`, `Body`
 - **Returns**: `Account`
+- **Result**: `Task<ApiResult<Account, UpdateAccountError>> UpdateAccountAsResult(UpdateAccountOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<UpdateAccountError>` — **Case A (typed)**
 - **Error accessors**: `TryGetErrorResponseModel([NotNullWhen(true)] out ErrorResponseModel? value)` [400, 401, 403, 404, 500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 

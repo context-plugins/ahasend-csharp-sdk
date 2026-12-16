@@ -3,6 +3,7 @@ using System.Threading;
 using System.Threading.Tasks;
 using Ahasend.Core;
 using Ahasend.Core.Exceptions;
+using Ahasend.Core.Models;
 using Ahasend.Core.Request;
 using Ahasend.Core.Response;
 using Ahasend.Errors;
@@ -39,6 +40,30 @@ public sealed class Utility
     public Task<SuccessResponse> Ping(RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default) =>
         _rawClient.Execute(
+            _server.Default("/v2/ping"),
+            [],
+            [],
+            [],
+            HttpMethod.Get,
+            EmptyBody.Instance,
+            JsonResponse.Create<SuccessResponse>(),
+            PingError.Response,
+            _auth.BearerAuth,
+            requestOptions,
+            cancellationToken);
+
+    /// <summary>
+    /// Ping
+    /// </summary>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
+    /// <param name="cancellationToken">Cancellation token</param>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResult{T1, T2}"/> of <see cref="SuccessResponse"/> of <see cref="PingError"/> instance.</returns>
+    /// <remarks>
+    /// Health check endpoint that returns a simple pong response
+    /// </remarks>
+    public Task<ApiResult<SuccessResponse, PingError>> PingAsResult(RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default) =>
+        _rawClient.ExecuteResult(
             _server.Default("/v2/ping"),
             [],
             [],

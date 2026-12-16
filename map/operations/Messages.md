@@ -12,6 +12,7 @@ Accessor: `client.Messages` · Source: `src/Ahasend/Api/Messages.cs` · 6 operat
 - **Signature**: `CancelMessage(CancelMessageRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `AccountId`, `MessageId`
 - **Returns**: `SuccessResponse`
+- **Result**: `Task<ApiResult<SuccessResponse, CancelMessageError>> CancelMessageAsResult(CancelMessageRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<CancelMessageError>` — **Case A (typed)**
 - **Error accessors**: `TryGetErrorResponseModel([NotNullWhen(true)] out ErrorResponseModel? value)` [400, 401, 403, 404, 500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -28,6 +29,7 @@ Accessor: `client.Messages` · Source: `src/Ahasend/Api/Messages.cs` · 6 operat
 - **Signature**: `CreateConversationMessage(CreateConversationMessageOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `AccountId`, `Body`
 - **Returns**: `CreateMessageResponse`
+- **Result**: `Task<ApiResult<CreateMessageResponse, CreateConversationMessageError>> CreateConversationMessageAsResult(CreateConversationMessageOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<CreateConversationMessageError>` — **Case A (typed)**
 - **Error accessors**: `TryGetErrorResponseModel([NotNullWhen(true)] out ErrorResponseModel? value)` [400, 401, 403, 409, 422, 500, 503] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -45,6 +47,7 @@ Accessor: `client.Messages` · Source: `src/Ahasend/Api/Messages.cs` · 6 operat
 - **Signature**: `CreateMessage(CreateMessageOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `AccountId`, `Body`
 - **Returns**: `CreateMessageResponse`
+- **Result**: `Task<ApiResult<CreateMessageResponse, CreateMessageError>> CreateMessageAsResult(CreateMessageOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<CreateMessageError>` — **Case A (typed)**
 - **Error accessors**: `TryGetErrorResponseModel([NotNullWhen(true)] out ErrorResponseModel? value)` [400, 401, 403, 409, 422, 500, 503] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -62,6 +65,7 @@ Accessor: `client.Messages` · Source: `src/Ahasend/Api/Messages.cs` · 6 operat
 - **Signature**: `CreateTemplateMessage(CreateTemplateMessageOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `AccountId`, `Body`
 - **Returns**: `CreateMessageResponse`
+- **Result**: `Task<ApiResult<CreateMessageResponse, CreateTemplateMessageError>> CreateTemplateMessageAsResult(CreateTemplateMessageOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<CreateTemplateMessageError>` — **Case A (typed)**
 - **Error accessors**: `TryGetErrorResponseModel([NotNullWhen(true)] out ErrorResponseModel? value)` [400, 401, 403, 404, 409, 422, 500, 503] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -79,6 +83,7 @@ Accessor: `client.Messages` · Source: `src/Ahasend/Api/Messages.cs` · 6 operat
 - **Signature**: `GetMessage(GetMessageRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `AccountId`, `MessageId`
 - **Returns**: `Message`
+- **Result**: `Task<ApiResult<Message, GetMessageError>> GetMessageAsResult(GetMessageRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<GetMessageError>` — **Case A (typed)**
 - **Error accessors**: `TryGetErrorResponseModel([NotNullWhen(true)] out ErrorResponseModel? value)` [400, 401, 403, 404, 500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -96,6 +101,7 @@ Accessor: `client.Messages` · Source: `src/Ahasend/Api/Messages.cs` · 6 operat
   - required: `AccountId`
 - **Query params (wire ← C#)**: `status` ← `Status`, `sender` ← `Sender`, `recipient` ← `Recipient`, `subject` ← `Subject`, `message_id_header` ← `MessageIdHeader`, `tags` ← `Tags`, `from_time` ← `FromTime`, `to_time` ← `ToTime`, `limit` ← `Limit`, `after` ← `After`, `before` ← `Before`
 - **Returns**: `PaginatedMessagesResponse`
+- **Result**: `Task<ApiResult<PaginatedMessagesResponse, GetMessagesError>> GetMessagesAsResult(GetMessagesRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<GetMessagesError>` — **Case A (typed)**
 - **Error accessors**: `TryGetErrorResponseModel([NotNullWhen(true)] out ErrorResponseModel? value)` [400, 401, 403, 500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 

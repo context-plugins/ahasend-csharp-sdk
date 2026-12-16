@@ -12,8 +12,9 @@ public record Template
     /// <summary>
     /// Object type identifier
     /// </summary>
+    [JsonInclude]
     [JsonPropertyName("object")]
-    public string Object { get; } = "template";
+    public string Object { get; private init; } = "template";
 
     /// <summary>
     /// Pass as <c>template_id</c> to <see href="https://ahasend.com/docs/api-reference/messages/create-template-message">Create Template Message</see> to send this template

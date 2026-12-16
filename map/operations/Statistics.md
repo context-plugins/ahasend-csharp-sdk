@@ -13,6 +13,7 @@ Accessor: `client.Statistics` · Source: `src/Ahasend/Api/Statistics.cs` · 3 op
   - required: `AccountId`
 - **Query params (wire ← C#)**: `from_time` ← `FromTime`, `to_time` ← `ToTime`, `sender_domain` ← `SenderDomain`, `recipient_domains` ← `RecipientDomains`, `tags` ← `Tags`, `group_by` ← `GroupBy`
 - **Returns**: `BounceStatisticsResponse`
+- **Result**: `Task<ApiResult<BounceStatisticsResponse, GetBounceStatisticsError>> GetBounceStatisticsAsResult(GetBounceStatisticsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<GetBounceStatisticsError>` — **Case A (typed)**
 - **Error accessors**: `TryGetErrorResponseModel([NotNullWhen(true)] out ErrorResponseModel? value)` [400, 401, 403, 429, 500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -31,6 +32,7 @@ Accessor: `client.Statistics` · Source: `src/Ahasend/Api/Statistics.cs` · 3 op
   - required: `AccountId`
 - **Query params (wire ← C#)**: `from_time` ← `FromTime`, `to_time` ← `ToTime`, `sender_domain` ← `SenderDomain`, `recipient_domains` ← `RecipientDomains`, `tags` ← `Tags`, `group_by` ← `GroupBy`
 - **Returns**: `DeliverabilityStatisticsResponse`
+- **Result**: `Task<ApiResult<DeliverabilityStatisticsResponse, GetDeliverabilityStatisticsError>> GetDeliverabilityStatisticsAsResult(GetDeliverabilityStatisticsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<GetDeliverabilityStatisticsError>` — **Case A (typed)**
 - **Error accessors**: `TryGetErrorResponseModel([NotNullWhen(true)] out ErrorResponseModel? value)` [400, 401, 403, 429, 500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -49,6 +51,7 @@ Accessor: `client.Statistics` · Source: `src/Ahasend/Api/Statistics.cs` · 3 op
   - required: `AccountId`
 - **Query params (wire ← C#)**: `from_time` ← `FromTime`, `to_time` ← `ToTime`, `sender_domain` ← `SenderDomain`, `recipient_domains` ← `RecipientDomains`, `tags` ← `Tags`, `group_by` ← `GroupBy`
 - **Returns**: `DeliveryTimeStatisticsResponse`
+- **Result**: `Task<ApiResult<DeliveryTimeStatisticsResponse, GetDeliveryTimeStatisticsError>> GetDeliveryTimeStatisticsAsResult(GetDeliveryTimeStatisticsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<GetDeliveryTimeStatisticsError>` — **Case A (typed)**
 - **Error accessors**: `TryGetErrorResponseModel([NotNullWhen(true)] out ErrorResponseModel? value)` [400, 401, 403, 429, 500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 

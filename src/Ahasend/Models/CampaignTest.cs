@@ -14,8 +14,9 @@ public record CampaignTest
     /// <summary>
     /// Object type identifier
     /// </summary>
+    [JsonInclude]
     [JsonPropertyName("object")]
-    public string Object { get; } = "campaign_test";
+    public string Object { get; private init; } = "campaign_test";
 
     /// <summary>
     /// The addresses the mail server accepted

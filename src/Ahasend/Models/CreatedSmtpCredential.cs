@@ -12,8 +12,9 @@ public record CreatedSmtpCredential
     /// <summary>
     /// Object type identifier
     /// </summary>
+    [JsonInclude]
     [JsonPropertyName("object")]
-    public string Object { get; } = "credential_smtp";
+    public string Object { get; private init; } = "credential_smtp";
 
     /// <summary>
     /// Unique identifier for the SMTP credential

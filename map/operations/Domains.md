@@ -12,6 +12,7 @@ Accessor: `client.Domains` · Source: `src/Ahasend/Api/Domains.cs` · 6 operatio
 - **Signature**: `CheckDomainDns(CheckDomainDnsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `AccountId`, `Domain`
 - **Returns**: `Domain`
+- **Result**: `Task<ApiResult<Domain, CheckDomainDnsError>> CheckDomainDnsAsResult(CheckDomainDnsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<CheckDomainDnsError>` — **Case A (typed)**
 - **Error accessors**: `TryGetErrorResponseModel([NotNullWhen(true)] out ErrorResponseModel? value)` [401, 403, 404, 500, 503] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -28,6 +29,7 @@ Accessor: `client.Domains` · Source: `src/Ahasend/Api/Domains.cs` · 6 operatio
 - **Signature**: `CreateDomain(CreateDomainOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `AccountId`, `Body`
 - **Returns**: `Domain`
+- **Result**: `Task<ApiResult<Domain, CreateDomainError>> CreateDomainAsResult(CreateDomainOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<CreateDomainError>` — **Case A (typed)**
 - **Error accessors**: `TryGetErrorResponseModel([NotNullWhen(true)] out ErrorResponseModel? value)` [400, 401, 403, 409, 422, 500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -45,6 +47,7 @@ Accessor: `client.Domains` · Source: `src/Ahasend/Api/Domains.cs` · 6 operatio
 - **Signature**: `DeleteDomain(DeleteDomainRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `AccountId`, `Domain`
 - **Returns**: `SuccessResponse`
+- **Result**: `Task<ApiResult<SuccessResponse, DeleteDomainError>> DeleteDomainAsResult(DeleteDomainRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<DeleteDomainError>` — **Case A (typed)**
 - **Error accessors**: `TryGetErrorResponseModel([NotNullWhen(true)] out ErrorResponseModel? value)` [400, 401, 403, 404, 500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -61,6 +64,7 @@ Accessor: `client.Domains` · Source: `src/Ahasend/Api/Domains.cs` · 6 operatio
 - **Signature**: `GetDomain(GetDomainRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `AccountId`, `Domain`
 - **Returns**: `Domain`
+- **Result**: `Task<ApiResult<Domain, GetDomainError>> GetDomainAsResult(GetDomainRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<GetDomainError>` — **Case A (typed)**
 - **Error accessors**: `TryGetErrorResponseModel([NotNullWhen(true)] out ErrorResponseModel? value)` [400, 401, 403, 404, 500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -78,6 +82,7 @@ Accessor: `client.Domains` · Source: `src/Ahasend/Api/Domains.cs` · 6 operatio
   - required: `AccountId`
 - **Query params (wire ← C#)**: `dns_valid` ← `DnsValid`, `sending_type` ← `SendingType`, `limit` ← `Limit`, `after` ← `After`, `before` ← `Before`
 - **Returns**: `PaginatedDomainsResponse`
+- **Result**: `Task<ApiResult<PaginatedDomainsResponse, GetDomainsError>> GetDomainsAsResult(GetDomainsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<GetDomainsError>` — **Case A (typed)**
 - **Error accessors**: `TryGetErrorResponseModel([NotNullWhen(true)] out ErrorResponseModel? value)` [400, 401, 403, 500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -95,6 +100,7 @@ Accessor: `client.Domains` · Source: `src/Ahasend/Api/Domains.cs` · 6 operatio
 - **Signature**: `UpdateDomain(UpdateDomainOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `AccountId`, `Domain`, `Body`
 - **Returns**: `Domain`
+- **Result**: `Task<ApiResult<Domain, UpdateDomainError>> UpdateDomainAsResult(UpdateDomainOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<UpdateDomainError>` — **Case A (typed)**
 - **Error accessors**: `TryGetErrorResponseModel([NotNullWhen(true)] out ErrorResponseModel? value)` [400, 401, 403, 404, 500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 

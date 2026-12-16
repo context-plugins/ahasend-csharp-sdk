@@ -12,6 +12,7 @@ Accessor: `client.Contacts` · Source: `src/Ahasend/Api/Contacts.cs` · 6 operat
 - **Signature**: `BatchUpsertContacts(BatchUpsertContactsOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `AccountId`, `Body`
 - **Returns**: `BatchUpsertContactsResponse`
+- **Result**: `Task<ApiResult<BatchUpsertContactsResponse, BatchUpsertContactsError>> BatchUpsertContactsAsResult(BatchUpsertContactsOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<BatchUpsertContactsError>` — **Case A (typed)**
 - **Error accessors**: `TryGetErrorResponseModel([NotNullWhen(true)] out ErrorResponseModel? value)` [400, 401, 403, 409, 422, 429, 500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -29,6 +30,7 @@ Accessor: `client.Contacts` · Source: `src/Ahasend/Api/Contacts.cs` · 6 operat
 - **Signature**: `CreateContact(CreateContactOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `AccountId`, `Body`
 - **Returns**: `Contact`
+- **Result**: `Task<ApiResult<Contact, CreateContactError>> CreateContactAsResult(CreateContactOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<CreateContactError>` — **Case A (typed)**
 - **Error accessors**: `TryGetErrorResponseModel([NotNullWhen(true)] out ErrorResponseModel? value)` [400, 401, 403, 409, 422, 429, 500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -46,6 +48,7 @@ Accessor: `client.Contacts` · Source: `src/Ahasend/Api/Contacts.cs` · 6 operat
 - **Signature**: `DeleteContact(DeleteContactRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `AccountId`, `IdOrEmail`
 - **Returns**: `SuccessResponse`
+- **Result**: `Task<ApiResult<SuccessResponse, DeleteContactError>> DeleteContactAsResult(DeleteContactRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<DeleteContactError>` — **Case A (typed)**
 - **Error accessors**: `TryGetErrorResponseModel([NotNullWhen(true)] out ErrorResponseModel? value)` [401, 403, 404, 429, 500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -62,6 +65,7 @@ Accessor: `client.Contacts` · Source: `src/Ahasend/Api/Contacts.cs` · 6 operat
 - **Signature**: `GetContact(GetContactRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `AccountId`, `IdOrEmail`
 - **Returns**: `Contact`
+- **Result**: `Task<ApiResult<Contact, GetContactError>> GetContactAsResult(GetContactRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<GetContactError>` — **Case A (typed)**
 - **Error accessors**: `TryGetErrorResponseModel([NotNullWhen(true)] out ErrorResponseModel? value)` [401, 403, 404, 429, 500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -79,6 +83,7 @@ Accessor: `client.Contacts` · Source: `src/Ahasend/Api/Contacts.cs` · 6 operat
   - required: `AccountId`
 - **Query params (wire ← C#)**: `limit` ← `Limit`, `after` ← `After`, `before` ← `Before`, `email` ← `Email`, `status` ← `Status`, `subscribed` ← `Subscribed`, `from_time` ← `FromTime`, `to_time` ← `ToTime`
 - **Returns**: `PaginatedContactsResponse`
+- **Result**: `Task<ApiResult<PaginatedContactsResponse, GetContactsError>> GetContactsAsResult(GetContactsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<GetContactsError>` — **Case A (typed)**
 - **Error accessors**: `TryGetErrorResponseModel([NotNullWhen(true)] out ErrorResponseModel? value)` [400, 401, 403, 429, 500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -96,6 +101,7 @@ Accessor: `client.Contacts` · Source: `src/Ahasend/Api/Contacts.cs` · 6 operat
 - **Signature**: `UpdateContact(UpdateContactOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `AccountId`, `IdOrEmail`, `Body`
 - **Returns**: `Contact`
+- **Result**: `Task<ApiResult<Contact, UpdateContactError>> UpdateContactAsResult(UpdateContactOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<UpdateContactError>` — **Case A (typed)**
 - **Error accessors**: `TryGetErrorResponseModel([NotNullWhen(true)] out ErrorResponseModel? value)` [400, 401, 403, 404, 409, 429, 500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 

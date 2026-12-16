@@ -12,8 +12,9 @@ public record CampaignRecipient
     /// <summary>
     /// Object type identifier
     /// </summary>
+    [JsonInclude]
     [JsonPropertyName("object")]
-    public string Object { get; } = "campaign_recipient";
+    public string Object { get; private init; } = "campaign_recipient";
 
     /// <summary>
     /// Contact ID

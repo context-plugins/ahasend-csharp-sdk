@@ -14,8 +14,9 @@ public record EmbeddedContactList
     /// <summary>
     /// Object type identifier
     /// </summary>
+    [JsonInclude]
     [JsonPropertyName("object")]
-    public string Object { get; } = "contact_list";
+    public string Object { get; private init; } = "contact_list";
 
     /// <summary>
     /// Unique identifier for the list

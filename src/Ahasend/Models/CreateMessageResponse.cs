@@ -11,8 +11,9 @@ public record CreateMessageResponse
     /// <summary>
     /// Object type identifier
     /// </summary>
+    [JsonInclude]
     [JsonPropertyName("object")]
-    public string Object { get; } = "list";
+    public string Object { get; private init; } = "list";
 
     /// <summary>
     /// List of messages and their statuses

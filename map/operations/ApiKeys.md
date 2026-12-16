@@ -12,6 +12,7 @@ Accessor: `client.ApiKeys` · Source: `src/Ahasend/Api/ApiKeys.cs` · 5 operatio
 - **Signature**: `CreateApiKey(CreateApiKeyOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `AccountId`, `Body`
 - **Returns**: `V2AccountsApiKeysResponse`
+- **Result**: `Task<ApiResult<V2AccountsApiKeysResponse, CreateApiKeyError>> CreateApiKeyAsResult(CreateApiKeyOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<CreateApiKeyError>` — **Case A (typed)**
 - **Error accessors**: `TryGetErrorResponseModel([NotNullWhen(true)] out ErrorResponseModel? value)` [400, 401, 403, 409, 422, 500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -29,6 +30,7 @@ Accessor: `client.ApiKeys` · Source: `src/Ahasend/Api/ApiKeys.cs` · 5 operatio
 - **Signature**: `DeleteApiKey(DeleteApiKeyRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `AccountId`, `KeyId`
 - **Returns**: `SuccessResponse`
+- **Result**: `Task<ApiResult<SuccessResponse, DeleteApiKeyError>> DeleteApiKeyAsResult(DeleteApiKeyRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<DeleteApiKeyError>` — **Case A (typed)**
 - **Error accessors**: `TryGetErrorResponseModel([NotNullWhen(true)] out ErrorResponseModel? value)` [400, 401, 403, 404, 500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -45,6 +47,7 @@ Accessor: `client.ApiKeys` · Source: `src/Ahasend/Api/ApiKeys.cs` · 5 operatio
 - **Signature**: `GetApiKey(GetApiKeyRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `AccountId`, `KeyId`
 - **Returns**: `ApiKeyModel`
+- **Result**: `Task<ApiResult<ApiKeyModel, GetApiKeyError>> GetApiKeyAsResult(GetApiKeyRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<GetApiKeyError>` — **Case A (typed)**
 - **Error accessors**: `TryGetErrorResponseModel([NotNullWhen(true)] out ErrorResponseModel? value)` [400, 401, 403, 404, 500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -62,6 +65,7 @@ Accessor: `client.ApiKeys` · Source: `src/Ahasend/Api/ApiKeys.cs` · 5 operatio
   - required: `AccountId`
 - **Query params (wire ← C#)**: `limit` ← `Limit`, `after` ← `After`, `before` ← `Before`
 - **Returns**: `PaginatedApiKeysResponse`
+- **Result**: `Task<ApiResult<PaginatedApiKeysResponse, GetApiKeysError>> GetApiKeysAsResult(GetApiKeysRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<GetApiKeysError>` — **Case A (typed)**
 - **Error accessors**: `TryGetErrorResponseModel([NotNullWhen(true)] out ErrorResponseModel? value)` [400, 401, 403, 500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -78,6 +82,7 @@ Accessor: `client.ApiKeys` · Source: `src/Ahasend/Api/ApiKeys.cs` · 5 operatio
 - **Signature**: `UpdateApiKey(UpdateApiKeyOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `AccountId`, `KeyId`, `Body`
 - **Returns**: `ApiKeyModel`
+- **Result**: `Task<ApiResult<ApiKeyModel, UpdateApiKeyError>> UpdateApiKeyAsResult(UpdateApiKeyOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<UpdateApiKeyError>` — **Case A (typed)**
 - **Error accessors**: `TryGetErrorResponseModel([NotNullWhen(true)] out ErrorResponseModel? value)` [400, 401, 403, 404, 409, 500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 

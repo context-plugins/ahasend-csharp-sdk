@@ -1,6 +1,6 @@
 # Reference
 
-Every operation below is shown in its throwing form. On an error status it throws `ApiException<TError>` — the status code, headers, content type and the operation's error type, `RawError` (the raw body) when the spec declares none — and where an operation offers an `…AsResult` sibling, that sibling returns `ApiResult<TResponse, TError>` instead. A request that produces no usable response surfaces as `SdkConnectionException` or `SdkTimeoutException`, a body that does not match the documented response type as `ResponseDeserializationException`, and a required credential that is not configured, or one that cannot be applied, as `AuthSchemeException`; all of them derive from `SdkException` and name the failed call. See [README → Error Handling](README.md#error-handling).
+Every operation below is shown in its throwing form. On an error status it throws `ApiException<TError>` — the status code, headers, content type and the operation's error type, `RawError` (the raw body) when the spec declares none — and every operation's `…AsResult` sibling returns `ApiResult<TResponse, TError>` instead. A request that produces no usable response surfaces as `SdkConnectionException` or `SdkTimeoutException`, a body that does not match the documented response type as `ResponseDeserializationException`, and a required credential that is not configured, or one that cannot be applied, as `AuthSchemeException`; all of them derive from `SdkException` and name the failed call. See [README → Error Handling](README.md#error-handling).
 
 Every operation also takes an optional `RequestOptions`, after its request record when it has one. It changes the timeout, the number of retries, the headers, the log level or the hooks for that one call. See [README → Per-request options](README.md#per-request-options).
 
@@ -54,6 +54,35 @@ catch (ApiException<CreateApiKeyError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.ApiKeys.CreateApiKeyAsResult(new CreateApiKeyOperationRequest
+{
+    AccountId = Guid.Parse("00000000-0000-0000-0000-000000000000"),
+    IdempotencyKey = "user-12345-create-domain-20240101",
+    Body = new CreateApiKeyRequest { Label = "some example string", Scopes = ["some example string"] },
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type V2AccountsApiKeysResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetErrorResponseModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ErrorResponseModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -72,6 +101,8 @@ catch (ApiException<CreateApiKeyError> ex)
 **OnSuccess**: <code>[V2AccountsApiKeysResponse](src/Ahasend/Models/V2AccountsApiKeysResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/Ahasend/Core/Exceptions/ApiException.cs)&lt;[CreateApiKeyError](src/Ahasend/Errors/CreateApiKeyError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;V2AccountsApiKeysResponse, CreateApiKeyError&gt;&gt; CreateApiKeyAsResult(CreateApiKeyOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -124,6 +155,34 @@ catch (ApiException<DeleteApiKeyError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.ApiKeys.DeleteApiKeyAsResult(new DeleteApiKeyRequest
+{
+    AccountId = Guid.Parse("00000000-0000-0000-0000-000000000000"),
+    KeyId = Guid.Parse("00000000-0000-0000-0000-000000000000"),
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type SuccessResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetErrorResponseModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ErrorResponseModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -142,6 +201,8 @@ catch (ApiException<DeleteApiKeyError> ex)
 **OnSuccess**: <code>[SuccessResponse](src/Ahasend/Models/SuccessResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/Ahasend/Core/Exceptions/ApiException.cs)&lt;[DeleteApiKeyError](src/Ahasend/Errors/DeleteApiKeyError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;SuccessResponse, DeleteApiKeyError&gt;&gt; DeleteApiKeyAsResult(DeleteApiKeyRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -194,6 +255,34 @@ catch (ApiException<GetApiKeyError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.ApiKeys.GetApiKeyAsResult(new GetApiKeyRequest
+{
+    AccountId = Guid.Parse("00000000-0000-0000-0000-000000000000"),
+    KeyId = Guid.Parse("00000000-0000-0000-0000-000000000000"),
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ApiKeyModel
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetErrorResponseModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ErrorResponseModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -212,6 +301,8 @@ catch (ApiException<GetApiKeyError> ex)
 **OnSuccess**: <code>[ApiKeyModel](src/Ahasend/Models/ApiKeyModel.cs)</code>
 
 **OnError**: <code>[ApiException](src/Ahasend/Core/Exceptions/ApiException.cs)&lt;[GetApiKeyError](src/Ahasend/Errors/GetApiKeyError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ApiKeyModel, GetApiKeyError&gt;&gt; GetApiKeyAsResult(GetApiKeyRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -263,6 +354,33 @@ catch (ApiException<GetApiKeysError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.ApiKeys.GetApiKeysAsResult(new GetApiKeysRequest
+{
+    AccountId = Guid.Parse("00000000-0000-0000-0000-000000000000"),
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type PaginatedApiKeysResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetErrorResponseModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ErrorResponseModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -281,6 +399,8 @@ catch (ApiException<GetApiKeysError> ex)
 **OnSuccess**: <code>[PaginatedApiKeysResponse](src/Ahasend/Models/PaginatedApiKeysResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/Ahasend/Core/Exceptions/ApiException.cs)&lt;[GetApiKeysError](src/Ahasend/Errors/GetApiKeysError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;PaginatedApiKeysResponse, GetApiKeysError&gt;&gt; GetApiKeysAsResult(GetApiKeysRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -334,6 +454,35 @@ catch (ApiException<UpdateApiKeyError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.ApiKeys.UpdateApiKeyAsResult(new UpdateApiKeyOperationRequest
+{
+    AccountId = Guid.Parse("00000000-0000-0000-0000-000000000000"),
+    KeyId = Guid.Parse("00000000-0000-0000-0000-000000000000"),
+    Body = new UpdateApiKeyRequest { Label = "some example string" },
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ApiKeyModel
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetErrorResponseModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ErrorResponseModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -352,6 +501,8 @@ catch (ApiException<UpdateApiKeyError> ex)
 **OnSuccess**: <code>[ApiKeyModel](src/Ahasend/Models/ApiKeyModel.cs)</code>
 
 **OnError**: <code>[ApiException](src/Ahasend/Core/Exceptions/ApiException.cs)&lt;[UpdateApiKeyError](src/Ahasend/Errors/UpdateApiKeyError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ApiKeyModel, UpdateApiKeyError&gt;&gt; UpdateApiKeyAsResult(UpdateApiKeyOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -413,6 +564,35 @@ catch (ApiException<AddAccountMemberError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Accounts.AddAccountMemberAsResult(new AddAccountMemberRequest
+{
+    AccountId = Guid.Parse("00000000-0000-0000-0000-000000000000"),
+    IdempotencyKey = "user-12345-create-domain-20240101",
+    Body = new AddMemberRequest { Email = "user@example.com", Role = RoleAddMemberRequest.Administrator },
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type UserAccount
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetErrorResponseModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ErrorResponseModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -431,6 +611,8 @@ catch (ApiException<AddAccountMemberError> ex)
 **OnSuccess**: <code>[UserAccount](src/Ahasend/Models/UserAccount.cs)</code>
 
 **OnError**: <code>[ApiException](src/Ahasend/Core/Exceptions/ApiException.cs)&lt;[AddAccountMemberError](src/Ahasend/Errors/AddAccountMemberError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;UserAccount, AddAccountMemberError&gt;&gt; AddAccountMemberAsResult(AddAccountMemberRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -482,6 +664,33 @@ catch (ApiException<GetAccountError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Accounts.GetAccountAsResult(new GetAccountRequest
+{
+    AccountId = Guid.Parse("00000000-0000-0000-0000-000000000000"),
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type Account
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetErrorResponseModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ErrorResponseModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -500,6 +709,8 @@ catch (ApiException<GetAccountError> ex)
 **OnSuccess**: <code>[Account](src/Ahasend/Models/Account.cs)</code>
 
 **OnError**: <code>[ApiException](src/Ahasend/Core/Exceptions/ApiException.cs)&lt;[GetAccountError](src/Ahasend/Errors/GetAccountError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;Account, GetAccountError&gt;&gt; GetAccountAsResult(GetAccountRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -551,6 +762,33 @@ catch (ApiException<GetAccountMembersError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Accounts.GetAccountMembersAsResult(new GetAccountMembersRequest
+{
+    AccountId = Guid.Parse("00000000-0000-0000-0000-000000000000"),
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type AccountMembersResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetErrorResponseModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ErrorResponseModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -569,6 +807,8 @@ catch (ApiException<GetAccountMembersError> ex)
 **OnSuccess**: <code>[AccountMembersResponse](src/Ahasend/Models/AccountMembersResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/Ahasend/Core/Exceptions/ApiException.cs)&lt;[GetAccountMembersError](src/Ahasend/Errors/GetAccountMembersError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;AccountMembersResponse, GetAccountMembersError&gt;&gt; GetAccountMembersAsResult(GetAccountMembersRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -625,6 +865,34 @@ catch (ApiException<RemoveAccountMemberError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Accounts.RemoveAccountMemberAsResult(new RemoveAccountMemberRequest
+{
+    AccountId = Guid.Parse("00000000-0000-0000-0000-000000000000"),
+    UserId = Guid.Parse("00000000-0000-0000-0000-000000000000"),
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type SuccessResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetErrorResponseModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ErrorResponseModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -643,6 +911,8 @@ catch (ApiException<RemoveAccountMemberError> ex)
 **OnSuccess**: <code>[SuccessResponse](src/Ahasend/Models/SuccessResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/Ahasend/Core/Exceptions/ApiException.cs)&lt;[RemoveAccountMemberError](src/Ahasend/Errors/RemoveAccountMemberError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;SuccessResponse, RemoveAccountMemberError&gt;&gt; RemoveAccountMemberAsResult(RemoveAccountMemberRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -701,6 +971,34 @@ catch (ApiException<UpdateAccountError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Accounts.UpdateAccountAsResult(new UpdateAccountOperationRequest
+{
+    AccountId = Guid.Parse("00000000-0000-0000-0000-000000000000"),
+    Body = new UpdateAccountRequest(),
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type Account
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetErrorResponseModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ErrorResponseModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -719,6 +1017,8 @@ catch (ApiException<UpdateAccountError> ex)
 **OnSuccess**: <code>[Account](src/Ahasend/Models/Account.cs)</code>
 
 **OnError**: <code>[ApiException](src/Ahasend/Core/Exceptions/ApiException.cs)&lt;[UpdateAccountError](src/Ahasend/Errors/UpdateAccountError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;Account, UpdateAccountError&gt;&gt; UpdateAccountAsResult(UpdateAccountOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -786,6 +1086,35 @@ catch (ApiException<CreateCampaignTemplateError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.CampaignTemplates.CreateCampaignTemplateAsResult(new CreateCampaignTemplateOperationRequest
+{
+    AccountId = Guid.Parse("00000000-0000-0000-0000-000000000000"),
+    IdempotencyKey = "user-12345-create-domain-20240101",
+    Body = new CreateCampaignTemplateRequest { Name = "some example string" },
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type CampaignTemplate
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetErrorResponseModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ErrorResponseModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -804,6 +1133,8 @@ catch (ApiException<CreateCampaignTemplateError> ex)
 **OnSuccess**: <code>[CampaignTemplate](src/Ahasend/Models/CampaignTemplate.cs)</code>
 
 **OnError**: <code>[ApiException](src/Ahasend/Core/Exceptions/ApiException.cs)&lt;[CreateCampaignTemplateError](src/Ahasend/Errors/CreateCampaignTemplateError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;CampaignTemplate, CreateCampaignTemplateError&gt;&gt; CreateCampaignTemplateAsResult(CreateCampaignTemplateOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -857,6 +1188,34 @@ catch (ApiException<DeleteCampaignTemplateError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.CampaignTemplates.DeleteCampaignTemplateAsResult(new DeleteCampaignTemplateRequest
+{
+    AccountId = Guid.Parse("00000000-0000-0000-0000-000000000000"),
+    TemplateId = Guid.Parse("00000000-0000-0000-0000-000000000000"),
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type SuccessResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetErrorResponseModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ErrorResponseModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -875,6 +1234,8 @@ catch (ApiException<DeleteCampaignTemplateError> ex)
 **OnSuccess**: <code>[SuccessResponse](src/Ahasend/Models/SuccessResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/Ahasend/Core/Exceptions/ApiException.cs)&lt;[DeleteCampaignTemplateError](src/Ahasend/Errors/DeleteCampaignTemplateError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;SuccessResponse, DeleteCampaignTemplateError&gt;&gt; DeleteCampaignTemplateAsResult(DeleteCampaignTemplateRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -928,6 +1289,34 @@ catch (ApiException<GetCampaignTemplateError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.CampaignTemplates.GetCampaignTemplateAsResult(new GetCampaignTemplateRequest
+{
+    AccountId = Guid.Parse("00000000-0000-0000-0000-000000000000"),
+    TemplateId = Guid.Parse("00000000-0000-0000-0000-000000000000"),
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type CampaignTemplate
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetErrorResponseModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ErrorResponseModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -946,6 +1335,8 @@ catch (ApiException<GetCampaignTemplateError> ex)
 **OnSuccess**: <code>[CampaignTemplate](src/Ahasend/Models/CampaignTemplate.cs)</code>
 
 **OnError**: <code>[ApiException](src/Ahasend/Core/Exceptions/ApiException.cs)&lt;[GetCampaignTemplateError](src/Ahasend/Errors/GetCampaignTemplateError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;CampaignTemplate, GetCampaignTemplateError&gt;&gt; GetCampaignTemplateAsResult(GetCampaignTemplateRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -1000,6 +1391,33 @@ catch (ApiException<ListCampaignTemplatesError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.CampaignTemplates.ListCampaignTemplatesAsResult(new ListCampaignTemplatesRequest
+{
+    AccountId = Guid.Parse("00000000-0000-0000-0000-000000000000"),
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type PaginatedCampaignTemplatesResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetErrorResponseModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ErrorResponseModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -1018,6 +1436,8 @@ catch (ApiException<ListCampaignTemplatesError> ex)
 **OnSuccess**: <code>[PaginatedCampaignTemplatesResponse](src/Ahasend/Models/PaginatedCampaignTemplatesResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/Ahasend/Core/Exceptions/ApiException.cs)&lt;[ListCampaignTemplatesError](src/Ahasend/Errors/ListCampaignTemplatesError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;PaginatedCampaignTemplatesResponse, ListCampaignTemplatesError&gt;&gt; ListCampaignTemplatesAsResult(ListCampaignTemplatesRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -1081,6 +1501,36 @@ catch (ApiException<UpdateCampaignTemplateError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.CampaignTemplates.UpdateCampaignTemplateAsResult(new UpdateCampaignTemplateOperationRequest
+{
+    AccountId = Guid.Parse("00000000-0000-0000-0000-000000000000"),
+    TemplateId = Guid.Parse("00000000-0000-0000-0000-000000000000"),
+    IdempotencyKey = "user-12345-create-domain-20240101",
+    Body = new UpdateCampaignTemplateRequest(),
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type CampaignTemplate
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetErrorResponseModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ErrorResponseModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -1099,6 +1549,8 @@ catch (ApiException<UpdateCampaignTemplateError> ex)
 **OnSuccess**: <code>[CampaignTemplate](src/Ahasend/Models/CampaignTemplate.cs)</code>
 
 **OnError**: <code>[ApiException](src/Ahasend/Core/Exceptions/ApiException.cs)&lt;[UpdateCampaignTemplateError](src/Ahasend/Errors/UpdateCampaignTemplateError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;CampaignTemplate, UpdateCampaignTemplateError&gt;&gt; UpdateCampaignTemplateAsResult(UpdateCampaignTemplateOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -1169,6 +1621,35 @@ catch (ApiException<CreateCampaignError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Campaigns.CreateCampaignAsResult(new CreateCampaignOperationRequest
+{
+    AccountId = Guid.Parse("00000000-0000-0000-0000-000000000000"),
+    IdempotencyKey = "user-12345-create-domain-20240101",
+    Body = new CreateCampaignRequest { Name = "some example string" },
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type Campaign
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetErrorResponseModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ErrorResponseModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -1187,6 +1668,8 @@ catch (ApiException<CreateCampaignError> ex)
 **OnSuccess**: <code>[Campaign](src/Ahasend/Models/Campaign.cs)</code>
 
 **OnError**: <code>[ApiException](src/Ahasend/Core/Exceptions/ApiException.cs)&lt;[CreateCampaignError](src/Ahasend/Errors/CreateCampaignError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;Campaign, CreateCampaignError&gt;&gt; CreateCampaignAsResult(CreateCampaignOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -1241,6 +1724,34 @@ catch (ApiException<DeleteCampaignError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Campaigns.DeleteCampaignAsResult(new DeleteCampaignRequest
+{
+    AccountId = Guid.Parse("00000000-0000-0000-0000-000000000000"),
+    CampaignId = Guid.Parse("00000000-0000-0000-0000-000000000000"),
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type SuccessResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetErrorResponseModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ErrorResponseModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -1259,6 +1770,8 @@ catch (ApiException<DeleteCampaignError> ex)
 **OnSuccess**: <code>[SuccessResponse](src/Ahasend/Models/SuccessResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/Ahasend/Core/Exceptions/ApiException.cs)&lt;[DeleteCampaignError](src/Ahasend/Errors/DeleteCampaignError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;SuccessResponse, DeleteCampaignError&gt;&gt; DeleteCampaignAsResult(DeleteCampaignRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -1315,6 +1828,35 @@ catch (ApiException<DuplicateCampaignError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Campaigns.DuplicateCampaignAsResult(new DuplicateCampaignOperationRequest
+{
+    AccountId = Guid.Parse("00000000-0000-0000-0000-000000000000"),
+    CampaignId = Guid.Parse("00000000-0000-0000-0000-000000000000"),
+    IdempotencyKey = "user-12345-create-domain-20240101",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type Campaign
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetErrorResponseModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ErrorResponseModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -1333,6 +1875,8 @@ catch (ApiException<DuplicateCampaignError> ex)
 **OnSuccess**: <code>[Campaign](src/Ahasend/Models/Campaign.cs)</code>
 
 **OnError**: <code>[ApiException](src/Ahasend/Core/Exceptions/ApiException.cs)&lt;[DuplicateCampaignError](src/Ahasend/Errors/DuplicateCampaignError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;Campaign, DuplicateCampaignError&gt;&gt; DuplicateCampaignAsResult(DuplicateCampaignOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -1386,6 +1930,34 @@ catch (ApiException<GetCampaignError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Campaigns.GetCampaignAsResult(new GetCampaignRequest
+{
+    AccountId = Guid.Parse("00000000-0000-0000-0000-000000000000"),
+    CampaignId = Guid.Parse("00000000-0000-0000-0000-000000000000"),
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type Campaign
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetErrorResponseModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ErrorResponseModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -1404,6 +1976,8 @@ catch (ApiException<GetCampaignError> ex)
 **OnSuccess**: <code>[Campaign](src/Ahasend/Models/Campaign.cs)</code>
 
 **OnError**: <code>[ApiException](src/Ahasend/Core/Exceptions/ApiException.cs)&lt;[GetCampaignError](src/Ahasend/Errors/GetCampaignError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;Campaign, GetCampaignError&gt;&gt; GetCampaignAsResult(GetCampaignRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -1460,6 +2034,34 @@ catch (ApiException<GetCampaignStatsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Campaigns.GetCampaignStatsAsResult(new GetCampaignStatsRequest
+{
+    AccountId = Guid.Parse("00000000-0000-0000-0000-000000000000"),
+    CampaignId = Guid.Parse("00000000-0000-0000-0000-000000000000"),
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type CampaignStats
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetErrorResponseModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ErrorResponseModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -1478,6 +2080,8 @@ catch (ApiException<GetCampaignStatsError> ex)
 **OnSuccess**: <code>[CampaignStats](src/Ahasend/Models/CampaignStats.cs)</code>
 
 **OnError**: <code>[ApiException](src/Ahasend/Core/Exceptions/ApiException.cs)&lt;[GetCampaignStatsError](src/Ahasend/Errors/GetCampaignStatsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;CampaignStats, GetCampaignStatsError&gt;&gt; GetCampaignStatsAsResult(GetCampaignStatsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -1532,6 +2136,34 @@ catch (ApiException<ListCampaignRecipientsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Campaigns.ListCampaignRecipientsAsResult(new ListCampaignRecipientsRequest
+{
+    AccountId = Guid.Parse("00000000-0000-0000-0000-000000000000"),
+    CampaignId = Guid.Parse("00000000-0000-0000-0000-000000000000"),
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type PaginatedCampaignRecipientsResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetErrorResponseModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ErrorResponseModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -1550,6 +2182,8 @@ catch (ApiException<ListCampaignRecipientsError> ex)
 **OnSuccess**: <code>[PaginatedCampaignRecipientsResponse](src/Ahasend/Models/PaginatedCampaignRecipientsResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/Ahasend/Core/Exceptions/ApiException.cs)&lt;[ListCampaignRecipientsError](src/Ahasend/Errors/ListCampaignRecipientsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;PaginatedCampaignRecipientsResponse, ListCampaignRecipientsError&gt;&gt; ListCampaignRecipientsAsResult(ListCampaignRecipientsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -1603,6 +2237,33 @@ catch (ApiException<ListCampaignsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Campaigns.ListCampaignsAsResult(new ListCampaignsRequest
+{
+    AccountId = Guid.Parse("00000000-0000-0000-0000-000000000000"),
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type PaginatedCampaignsResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetErrorResponseModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ErrorResponseModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -1621,6 +2282,8 @@ catch (ApiException<ListCampaignsError> ex)
 **OnSuccess**: <code>[PaginatedCampaignsResponse](src/Ahasend/Models/PaginatedCampaignsResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/Ahasend/Core/Exceptions/ApiException.cs)&lt;[ListCampaignsError](src/Ahasend/Errors/ListCampaignsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;PaginatedCampaignsResponse, ListCampaignsError&gt;&gt; ListCampaignsAsResult(ListCampaignsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -1685,6 +2348,35 @@ catch (ApiException<SendCampaignError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Campaigns.SendCampaignAsResult(new SendCampaignOperationRequest
+{
+    AccountId = Guid.Parse("00000000-0000-0000-0000-000000000000"),
+    CampaignId = Guid.Parse("00000000-0000-0000-0000-000000000000"),
+    IdempotencyKey = "user-12345-create-domain-20240101",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type CampaignSend
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetCampaignNotReady(out var payload))
+    {
+        // TODO: Handle 'payload' of type CampaignNotReady
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -1703,6 +2395,8 @@ catch (ApiException<SendCampaignError> ex)
 **OnSuccess**: <code>[CampaignSend](src/Ahasend/Models/CampaignSend.cs)</code>
 
 **OnError**: <code>[ApiException](src/Ahasend/Core/Exceptions/ApiException.cs)&lt;[SendCampaignError](src/Ahasend/Errors/SendCampaignError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;CampaignSend, SendCampaignError&gt;&gt; SendCampaignAsResult(SendCampaignOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -1771,6 +2465,36 @@ catch (ApiException<TestCampaignError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Campaigns.TestCampaignAsResult(new TestCampaignOperationRequest
+{
+    AccountId = Guid.Parse("00000000-0000-0000-0000-000000000000"),
+    CampaignId = Guid.Parse("00000000-0000-0000-0000-000000000000"),
+    IdempotencyKey = "user-12345-create-domain-20240101",
+    Body = new TestCampaignRequest { To = ["some example string"] },
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type CampaignTest
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetCampaignNotReady(out var payload))
+    {
+        // TODO: Handle 'payload' of type CampaignNotReady
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -1789,6 +2513,8 @@ catch (ApiException<TestCampaignError> ex)
 **OnSuccess**: <code>[CampaignTest](src/Ahasend/Models/CampaignTest.cs)</code>
 
 **OnError**: <code>[ApiException](src/Ahasend/Core/Exceptions/ApiException.cs)&lt;[TestCampaignError](src/Ahasend/Errors/TestCampaignError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;CampaignTest, TestCampaignError&gt;&gt; TestCampaignAsResult(TestCampaignOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -1845,6 +2571,35 @@ catch (ApiException<UnscheduleCampaignError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Campaigns.UnscheduleCampaignAsResult(new UnscheduleCampaignRequest
+{
+    AccountId = Guid.Parse("00000000-0000-0000-0000-000000000000"),
+    CampaignId = Guid.Parse("00000000-0000-0000-0000-000000000000"),
+    IdempotencyKey = "user-12345-create-domain-20240101",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type Campaign
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetErrorResponseModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ErrorResponseModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -1863,6 +2618,8 @@ catch (ApiException<UnscheduleCampaignError> ex)
 **OnSuccess**: <code>[Campaign](src/Ahasend/Models/Campaign.cs)</code>
 
 **OnError**: <code>[ApiException](src/Ahasend/Core/Exceptions/ApiException.cs)&lt;[UnscheduleCampaignError](src/Ahasend/Errors/UnscheduleCampaignError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;Campaign, UnscheduleCampaignError&gt;&gt; UnscheduleCampaignAsResult(UnscheduleCampaignRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -1926,6 +2683,36 @@ catch (ApiException<UpdateCampaignError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Campaigns.UpdateCampaignAsResult(new UpdateCampaignOperationRequest
+{
+    AccountId = Guid.Parse("00000000-0000-0000-0000-000000000000"),
+    CampaignId = Guid.Parse("00000000-0000-0000-0000-000000000000"),
+    IdempotencyKey = "user-12345-create-domain-20240101",
+    Body = new UpdateCampaignRequest(),
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type Campaign
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetErrorResponseModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ErrorResponseModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -1944,6 +2731,8 @@ catch (ApiException<UpdateCampaignError> ex)
 **OnSuccess**: <code>[Campaign](src/Ahasend/Models/Campaign.cs)</code>
 
 **OnError**: <code>[ApiException](src/Ahasend/Core/Exceptions/ApiException.cs)&lt;[UpdateCampaignError](src/Ahasend/Errors/UpdateCampaignError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;Campaign, UpdateCampaignError&gt;&gt; UpdateCampaignAsResult(UpdateCampaignOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -2015,6 +2804,35 @@ catch (ApiException<BatchUpsertContactsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Contacts.BatchUpsertContactsAsResult(new BatchUpsertContactsOperationRequest
+{
+    AccountId = Guid.Parse("00000000-0000-0000-0000-000000000000"),
+    IdempotencyKey = "user-12345-create-domain-20240101",
+    Body = new BatchUpsertContactsRequest { Data = [new BatchUpsertContactInput { Email = "user@example.com" }] },
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type BatchUpsertContactsResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetErrorResponseModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ErrorResponseModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -2033,6 +2851,8 @@ catch (ApiException<BatchUpsertContactsError> ex)
 **OnSuccess**: <code>[BatchUpsertContactsResponse](src/Ahasend/Models/BatchUpsertContactsResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/Ahasend/Core/Exceptions/ApiException.cs)&lt;[BatchUpsertContactsError](src/Ahasend/Errors/BatchUpsertContactsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;BatchUpsertContactsResponse, BatchUpsertContactsError&gt;&gt; BatchUpsertContactsAsResult(BatchUpsertContactsOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -2100,6 +2920,35 @@ catch (ApiException<CreateContactError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Contacts.CreateContactAsResult(new CreateContactOperationRequest
+{
+    AccountId = Guid.Parse("00000000-0000-0000-0000-000000000000"),
+    IdempotencyKey = "user-12345-create-domain-20240101",
+    Body = new CreateContactRequest { Email = "user@example.com" },
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type Contact
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetErrorResponseModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ErrorResponseModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -2118,6 +2967,8 @@ catch (ApiException<CreateContactError> ex)
 **OnSuccess**: <code>[Contact](src/Ahasend/Models/Contact.cs)</code>
 
 **OnError**: <code>[ApiException](src/Ahasend/Core/Exceptions/ApiException.cs)&lt;[CreateContactError](src/Ahasend/Errors/CreateContactError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;Contact, CreateContactError&gt;&gt; CreateContactAsResult(CreateContactOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -2181,6 +3032,34 @@ catch (ApiException<DeleteContactError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Contacts.DeleteContactAsResult(new DeleteContactRequest
+{
+    AccountId = Guid.Parse("00000000-0000-0000-0000-000000000000"),
+    IdOrEmail = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type SuccessResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetErrorResponseModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ErrorResponseModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -2199,6 +3078,8 @@ catch (ApiException<DeleteContactError> ex)
 **OnSuccess**: <code>[SuccessResponse](src/Ahasend/Models/SuccessResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/Ahasend/Core/Exceptions/ApiException.cs)&lt;[DeleteContactError](src/Ahasend/Errors/DeleteContactError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;SuccessResponse, DeleteContactError&gt;&gt; DeleteContactAsResult(DeleteContactRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -2254,6 +3135,34 @@ catch (ApiException<GetContactError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Contacts.GetContactAsResult(new GetContactRequest
+{
+    AccountId = Guid.Parse("00000000-0000-0000-0000-000000000000"),
+    IdOrEmail = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type Contact
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetErrorResponseModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ErrorResponseModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -2272,6 +3181,8 @@ catch (ApiException<GetContactError> ex)
 **OnSuccess**: <code>[Contact](src/Ahasend/Models/Contact.cs)</code>
 
 **OnError**: <code>[ApiException](src/Ahasend/Core/Exceptions/ApiException.cs)&lt;[GetContactError](src/Ahasend/Errors/GetContactError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;Contact, GetContactError&gt;&gt; GetContactAsResult(GetContactRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -2326,6 +3237,33 @@ catch (ApiException<GetContactsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Contacts.GetContactsAsResult(new GetContactsRequest
+{
+    AccountId = Guid.Parse("00000000-0000-0000-0000-000000000000"),
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type PaginatedContactsResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetErrorResponseModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ErrorResponseModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -2344,6 +3282,8 @@ catch (ApiException<GetContactsError> ex)
 **OnSuccess**: <code>[PaginatedContactsResponse](src/Ahasend/Models/PaginatedContactsResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/Ahasend/Core/Exceptions/ApiException.cs)&lt;[GetContactsError](src/Ahasend/Errors/GetContactsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;PaginatedContactsResponse, GetContactsError&gt;&gt; GetContactsAsResult(GetContactsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -2402,6 +3342,35 @@ catch (ApiException<UpdateContactError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Contacts.UpdateContactAsResult(new UpdateContactOperationRequest
+{
+    AccountId = Guid.Parse("00000000-0000-0000-0000-000000000000"),
+    IdOrEmail = "some example string",
+    Body = new UpdateContactRequest(),
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type Contact
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetErrorResponseModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ErrorResponseModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -2420,6 +3389,8 @@ catch (ApiException<UpdateContactError> ex)
 **OnSuccess**: <code>[Contact](src/Ahasend/Models/Contact.cs)</code>
 
 **OnError**: <code>[ApiException](src/Ahasend/Core/Exceptions/ApiException.cs)&lt;[UpdateContactError](src/Ahasend/Errors/UpdateContactError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;Contact, UpdateContactError&gt;&gt; UpdateContactAsResult(UpdateContactOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -2476,6 +3447,34 @@ catch (ApiException<CheckDomainDnsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Domains.CheckDomainDnsAsResult(new CheckDomainDnsRequest
+{
+    AccountId = Guid.Parse("00000000-0000-0000-0000-000000000000"),
+    Domain = "example.com",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type Domain
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetErrorResponseModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ErrorResponseModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -2494,6 +3493,8 @@ catch (ApiException<CheckDomainDnsError> ex)
 **OnSuccess**: <code>[Domain](src/Ahasend/Models/Domain.cs)</code>
 
 **OnError**: <code>[ApiException](src/Ahasend/Core/Exceptions/ApiException.cs)&lt;[CheckDomainDnsError](src/Ahasend/Errors/CheckDomainDnsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;Domain, CheckDomainDnsError&gt;&gt; CheckDomainDnsAsResult(CheckDomainDnsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -2547,6 +3548,35 @@ catch (ApiException<CreateDomainError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Domains.CreateDomainAsResult(new CreateDomainOperationRequest
+{
+    AccountId = Guid.Parse("00000000-0000-0000-0000-000000000000"),
+    IdempotencyKey = "user-12345-create-domain-20240101",
+    Body = new CreateDomainRequest { Domain = "example.com" },
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type Domain
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetErrorResponseModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ErrorResponseModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -2565,6 +3595,8 @@ catch (ApiException<CreateDomainError> ex)
 **OnSuccess**: <code>[Domain](src/Ahasend/Models/Domain.cs)</code>
 
 **OnError**: <code>[ApiException](src/Ahasend/Core/Exceptions/ApiException.cs)&lt;[CreateDomainError](src/Ahasend/Errors/CreateDomainError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;Domain, CreateDomainError&gt;&gt; CreateDomainAsResult(CreateDomainOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -2617,6 +3649,34 @@ catch (ApiException<DeleteDomainError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Domains.DeleteDomainAsResult(new DeleteDomainRequest
+{
+    AccountId = Guid.Parse("00000000-0000-0000-0000-000000000000"),
+    Domain = "example.com",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type SuccessResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetErrorResponseModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ErrorResponseModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -2635,6 +3695,8 @@ catch (ApiException<DeleteDomainError> ex)
 **OnSuccess**: <code>[SuccessResponse](src/Ahasend/Models/SuccessResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/Ahasend/Core/Exceptions/ApiException.cs)&lt;[DeleteDomainError](src/Ahasend/Errors/DeleteDomainError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;SuccessResponse, DeleteDomainError&gt;&gt; DeleteDomainAsResult(DeleteDomainRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -2687,6 +3749,34 @@ catch (ApiException<GetDomainError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Domains.GetDomainAsResult(new GetDomainRequest
+{
+    AccountId = Guid.Parse("00000000-0000-0000-0000-000000000000"),
+    Domain = "example.com",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type Domain
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetErrorResponseModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ErrorResponseModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -2705,6 +3795,8 @@ catch (ApiException<GetDomainError> ex)
 **OnSuccess**: <code>[Domain](src/Ahasend/Models/Domain.cs)</code>
 
 **OnError**: <code>[ApiException](src/Ahasend/Core/Exceptions/ApiException.cs)&lt;[GetDomainError](src/Ahasend/Errors/GetDomainError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;Domain, GetDomainError&gt;&gt; GetDomainAsResult(GetDomainRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -2756,6 +3848,33 @@ catch (ApiException<GetDomainsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Domains.GetDomainsAsResult(new GetDomainsRequest
+{
+    AccountId = Guid.Parse("00000000-0000-0000-0000-000000000000"),
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type PaginatedDomainsResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetErrorResponseModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ErrorResponseModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -2774,6 +3893,8 @@ catch (ApiException<GetDomainsError> ex)
 **OnSuccess**: <code>[PaginatedDomainsResponse](src/Ahasend/Models/PaginatedDomainsResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/Ahasend/Core/Exceptions/ApiException.cs)&lt;[GetDomainsError](src/Ahasend/Errors/GetDomainsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;PaginatedDomainsResponse, GetDomainsError&gt;&gt; GetDomainsAsResult(GetDomainsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -2827,6 +3948,35 @@ catch (ApiException<UpdateDomainError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Domains.UpdateDomainAsResult(new UpdateDomainOperationRequest
+{
+    AccountId = Guid.Parse("00000000-0000-0000-0000-000000000000"),
+    Domain = "example.com",
+    Body = new UpdateDomainRequest(),
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type Domain
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetErrorResponseModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ErrorResponseModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -2845,6 +3995,8 @@ catch (ApiException<UpdateDomainError> ex)
 **OnSuccess**: <code>[Domain](src/Ahasend/Models/Domain.cs)</code>
 
 **OnError**: <code>[ApiException](src/Ahasend/Core/Exceptions/ApiException.cs)&lt;[UpdateDomainError](src/Ahasend/Errors/UpdateDomainError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;Domain, UpdateDomainError&gt;&gt; UpdateDomainAsResult(UpdateDomainOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -2905,6 +4057,38 @@ catch (ApiException<SendEmailError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.EmailApi.SendEmailAsResult(new SendEmailRequest
+{
+    Body = new Email
+    {
+        From = new ContactAhaSendEmailApi { Email = "some example string" },
+        Recipients = [new ContactAhaSendEmailApi { Email = "some example string" }],
+        Content = new Content { Subject = "some example string" },
+    },
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type SuccessfulResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetBadRequestResponse(out var payload))
+    {
+        // TODO: Handle 'payload' of type BadRequestResponse
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -2923,6 +4107,8 @@ catch (ApiException<SendEmailError> ex)
 **OnSuccess**: <code>[SuccessfulResponse](src/Ahasend/Models/SuccessfulResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/Ahasend/Core/Exceptions/ApiException.cs)&lt;[SendEmailError](src/Ahasend/Errors/SendEmailError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;SuccessfulResponse, SendEmailError&gt;&gt; SendEmailAsResult(SendEmailRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -3014,6 +4200,36 @@ catch (ApiException<BatchAddListContactsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Lists.BatchAddListContactsAsResult(new BatchAddListContactsOperationRequest
+{
+    AccountId = Guid.Parse("00000000-0000-0000-0000-000000000000"),
+    ListId = Guid.Parse("00000000-0000-0000-0000-000000000000"),
+    IdempotencyKey = "user-12345-create-domain-20240101",
+    Body = new BatchAddListContactsRequest { Data = [new BatchAddListContactInput()] },
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type BatchAddListContactsResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetErrorResponseModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ErrorResponseModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -3032,6 +4248,8 @@ catch (ApiException<BatchAddListContactsError> ex)
 **OnSuccess**: <code>[BatchAddListContactsResponse](src/Ahasend/Models/BatchAddListContactsResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/Ahasend/Core/Exceptions/ApiException.cs)&lt;[BatchAddListContactsError](src/Ahasend/Errors/BatchAddListContactsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;BatchAddListContactsResponse, BatchAddListContactsError&gt;&gt; BatchAddListContactsAsResult(BatchAddListContactsOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -3093,6 +4311,35 @@ catch (ApiException<CreateListError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Lists.CreateListAsResult(new CreateListRequest
+{
+    AccountId = Guid.Parse("00000000-0000-0000-0000-000000000000"),
+    IdempotencyKey = "user-12345-create-domain-20240101",
+    Body = new CreateContactListRequest { Name = "some example string" },
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ContactList
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetErrorResponseModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ErrorResponseModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -3111,6 +4358,8 @@ catch (ApiException<CreateListError> ex)
 **OnSuccess**: <code>[ContactList](src/Ahasend/Models/ContactList.cs)</code>
 
 **OnError**: <code>[ApiException](src/Ahasend/Core/Exceptions/ApiException.cs)&lt;[CreateListError](src/Ahasend/Errors/CreateListError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ContactList, CreateListError&gt;&gt; CreateListAsResult(CreateListRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -3171,6 +4420,34 @@ catch (ApiException<DeleteListError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Lists.DeleteListAsResult(new DeleteListRequest
+{
+    AccountId = Guid.Parse("00000000-0000-0000-0000-000000000000"),
+    ListId = Guid.Parse("00000000-0000-0000-0000-000000000000"),
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type SuccessResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetErrorResponseModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ErrorResponseModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -3189,6 +4466,8 @@ catch (ApiException<DeleteListError> ex)
 **OnSuccess**: <code>[SuccessResponse](src/Ahasend/Models/SuccessResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/Ahasend/Core/Exceptions/ApiException.cs)&lt;[DeleteListError](src/Ahasend/Errors/DeleteListError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;SuccessResponse, DeleteListError&gt;&gt; DeleteListAsResult(DeleteListRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -3256,6 +4535,35 @@ catch (ApiException<DeleteListContactError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Lists.DeleteListContactAsResult(new DeleteListContactRequest
+{
+    AccountId = Guid.Parse("00000000-0000-0000-0000-000000000000"),
+    ListId = Guid.Parse("00000000-0000-0000-0000-000000000000"),
+    IdOrEmail = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type SuccessResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetErrorResponseModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ErrorResponseModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -3274,6 +4582,8 @@ catch (ApiException<DeleteListContactError> ex)
 **OnSuccess**: <code>[SuccessResponse](src/Ahasend/Models/SuccessResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/Ahasend/Core/Exceptions/ApiException.cs)&lt;[DeleteListContactError](src/Ahasend/Errors/DeleteListContactError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;SuccessResponse, DeleteListContactError&gt;&gt; DeleteListContactAsResult(DeleteListContactRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -3345,6 +4655,34 @@ catch (ApiException<GetContactListsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Lists.GetContactListsAsResult(new GetContactListsRequest
+{
+    AccountId = Guid.Parse("00000000-0000-0000-0000-000000000000"),
+    IdOrEmail = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type PaginatedListContactsResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetErrorResponseModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ErrorResponseModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -3363,6 +4701,8 @@ catch (ApiException<GetContactListsError> ex)
 **OnSuccess**: <code>[PaginatedListContactsResponse](src/Ahasend/Models/PaginatedListContactsResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/Ahasend/Core/Exceptions/ApiException.cs)&lt;[GetContactListsError](src/Ahasend/Errors/GetContactListsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;PaginatedListContactsResponse, GetContactListsError&gt;&gt; GetContactListsAsResult(GetContactListsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -3415,6 +4755,34 @@ catch (ApiException<GetListError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Lists.GetListAsResult(new GetListRequest
+{
+    AccountId = Guid.Parse("00000000-0000-0000-0000-000000000000"),
+    ListId = Guid.Parse("00000000-0000-0000-0000-000000000000"),
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ContactList
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetErrorResponseModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ErrorResponseModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -3433,6 +4801,8 @@ catch (ApiException<GetListError> ex)
 **OnSuccess**: <code>[ContactList](src/Ahasend/Models/ContactList.cs)</code>
 
 **OnError**: <code>[ApiException](src/Ahasend/Core/Exceptions/ApiException.cs)&lt;[GetListError](src/Ahasend/Errors/GetListError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ContactList, GetListError&gt;&gt; GetListAsResult(GetListRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -3495,6 +4865,34 @@ catch (ApiException<GetListContactsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Lists.GetListContactsAsResult(new GetListContactsRequest
+{
+    AccountId = Guid.Parse("00000000-0000-0000-0000-000000000000"),
+    ListId = Guid.Parse("00000000-0000-0000-0000-000000000000"),
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type PaginatedListContactsResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetErrorResponseModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ErrorResponseModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -3513,6 +4911,8 @@ catch (ApiException<GetListContactsError> ex)
 **OnSuccess**: <code>[PaginatedListContactsResponse](src/Ahasend/Models/PaginatedListContactsResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/Ahasend/Core/Exceptions/ApiException.cs)&lt;[GetListContactsError](src/Ahasend/Errors/GetListContactsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;PaginatedListContactsResponse, GetListContactsError&gt;&gt; GetListContactsAsResult(GetListContactsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -3566,6 +4966,33 @@ catch (ApiException<GetListsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Lists.GetListsAsResult(new GetListsRequest
+{
+    AccountId = Guid.Parse("00000000-0000-0000-0000-000000000000"),
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type PaginatedContactListsResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetErrorResponseModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ErrorResponseModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -3584,6 +5011,8 @@ catch (ApiException<GetListsError> ex)
 **OnSuccess**: <code>[PaginatedContactListsResponse](src/Ahasend/Models/PaginatedContactListsResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/Ahasend/Core/Exceptions/ApiException.cs)&lt;[GetListsError](src/Ahasend/Errors/GetListsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;PaginatedContactListsResponse, GetListsError&gt;&gt; GetListsAsResult(GetListsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -3641,6 +5070,35 @@ catch (ApiException<UpdateListError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Lists.UpdateListAsResult(new UpdateListRequest
+{
+    AccountId = Guid.Parse("00000000-0000-0000-0000-000000000000"),
+    ListId = Guid.Parse("00000000-0000-0000-0000-000000000000"),
+    Body = new UpdateContactListRequest(),
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ContactList
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetErrorResponseModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ErrorResponseModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -3659,6 +5117,8 @@ catch (ApiException<UpdateListError> ex)
 **OnSuccess**: <code>[ContactList](src/Ahasend/Models/ContactList.cs)</code>
 
 **OnError**: <code>[ApiException](src/Ahasend/Core/Exceptions/ApiException.cs)&lt;[UpdateListError](src/Ahasend/Errors/UpdateListError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ContactList, UpdateListError&gt;&gt; UpdateListAsResult(UpdateListRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -3732,6 +5192,36 @@ catch (ApiException<UpsertListContactError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Lists.UpsertListContactAsResult(new UpsertListContactOperationRequest
+{
+    AccountId = Guid.Parse("00000000-0000-0000-0000-000000000000"),
+    ListId = Guid.Parse("00000000-0000-0000-0000-000000000000"),
+    IdOrEmail = "some example string",
+    Body = new UpsertListContactRequest(),
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ListContact
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetErrorResponseModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ErrorResponseModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -3750,6 +5240,8 @@ catch (ApiException<UpsertListContactError> ex)
 **OnSuccess**: <code>[ListContact](src/Ahasend/Models/ListContact.cs)</code>
 
 **OnError**: <code>[ApiException](src/Ahasend/Core/Exceptions/ApiException.cs)&lt;[UpsertListContactError](src/Ahasend/Errors/UpsertListContactError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ListContact, UpsertListContactError&gt;&gt; UpsertListContactAsResult(UpsertListContactOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -3807,6 +5299,34 @@ catch (ApiException<CancelMessageError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Messages.CancelMessageAsResult(new CancelMessageRequest
+{
+    AccountId = Guid.Parse("00000000-0000-0000-0000-000000000000"),
+    MessageId = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type SuccessResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetErrorResponseModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ErrorResponseModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -3825,6 +5345,8 @@ catch (ApiException<CancelMessageError> ex)
 **OnSuccess**: <code>[SuccessResponse](src/Ahasend/Models/SuccessResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/Ahasend/Core/Exceptions/ApiException.cs)&lt;[CancelMessageError](src/Ahasend/Errors/CancelMessageError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;SuccessResponse, CancelMessageError&gt;&gt; CancelMessageAsResult(CancelMessageRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -3900,6 +5422,40 @@ catch (ApiException<CreateConversationMessageError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Messages.CreateConversationMessageAsResult(new CreateConversationMessageOperationRequest
+{
+    AccountId = Guid.Parse("00000000-0000-0000-0000-000000000000"),
+    IdempotencyKey = "user-12345-create-domain-20240101",
+    Body = new CreateConversationMessageRequest
+    {
+        From = new Address { Email = "user@example.com" },
+        To = [new Address { Email = "user@example.com" }],
+        Subject = "some example string",
+    },
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type CreateMessageResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetErrorResponseModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ErrorResponseModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -3918,6 +5474,8 @@ catch (ApiException<CreateConversationMessageError> ex)
 **OnSuccess**: <code>[CreateMessageResponse](src/Ahasend/Models/CreateMessageResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/Ahasend/Core/Exceptions/ApiException.cs)&lt;[CreateConversationMessageError](src/Ahasend/Errors/CreateConversationMessageError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;CreateMessageResponse, CreateConversationMessageError&gt;&gt; CreateConversationMessageAsResult(CreateConversationMessageOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -3996,6 +5554,40 @@ catch (ApiException<CreateMessageError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Messages.CreateMessageAsResult(new CreateMessageOperationRequest
+{
+    AccountId = Guid.Parse("00000000-0000-0000-0000-000000000000"),
+    IdempotencyKey = "user-12345-create-domain-20240101",
+    Body = new CreateMessageRequest
+    {
+        From = new Address { Email = "user@example.com" },
+        Recipients = [new Recipient { Email = "user@example.com" }],
+        Subject = "some example string",
+    },
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type CreateMessageResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetErrorResponseModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ErrorResponseModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -4014,6 +5606,8 @@ catch (ApiException<CreateMessageError> ex)
 **OnSuccess**: <code>[CreateMessageResponse](src/Ahasend/Models/CreateMessageResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/Ahasend/Core/Exceptions/ApiException.cs)&lt;[CreateMessageError](src/Ahasend/Errors/CreateMessageError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;CreateMessageResponse, CreateMessageError&gt;&gt; CreateMessageAsResult(CreateMessageOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -4081,6 +5675,39 @@ catch (ApiException<CreateTemplateMessageError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Messages.CreateTemplateMessageAsResult(new CreateTemplateMessageOperationRequest
+{
+    AccountId = Guid.Parse("00000000-0000-0000-0000-000000000000"),
+    IdempotencyKey = "user-12345-create-domain-20240101",
+    Body = new CreateTemplateMessageRequest
+    {
+        TemplateId = Guid.Parse("00000000-0000-0000-0000-000000000000"),
+        Recipients = [new Recipient { Email = "user@example.com" }],
+    },
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type CreateMessageResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetErrorResponseModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ErrorResponseModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -4099,6 +5726,8 @@ catch (ApiException<CreateTemplateMessageError> ex)
 **OnSuccess**: <code>[CreateMessageResponse](src/Ahasend/Models/CreateMessageResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/Ahasend/Core/Exceptions/ApiException.cs)&lt;[CreateTemplateMessageError](src/Ahasend/Errors/CreateTemplateMessageError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;CreateMessageResponse, CreateTemplateMessageError&gt;&gt; CreateTemplateMessageAsResult(CreateTemplateMessageOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -4153,6 +5782,34 @@ catch (ApiException<GetMessageError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Messages.GetMessageAsResult(new GetMessageRequest
+{
+    AccountId = Guid.Parse("00000000-0000-0000-0000-000000000000"),
+    MessageId = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type Message
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetErrorResponseModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ErrorResponseModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -4171,6 +5828,8 @@ catch (ApiException<GetMessageError> ex)
 **OnSuccess**: <code>[Message](src/Ahasend/Models/Message.cs)</code>
 
 **OnError**: <code>[ApiException](src/Ahasend/Core/Exceptions/ApiException.cs)&lt;[GetMessageError](src/Ahasend/Errors/GetMessageError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;Message, GetMessageError&gt;&gt; GetMessageAsResult(GetMessageRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -4229,6 +5888,37 @@ catch (ApiException<GetMessagesError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Messages.GetMessagesAsResult(new GetMessagesRequest
+{
+    AccountId = Guid.Parse("00000000-0000-0000-0000-000000000000"),
+    Status = "Bounced,Failed",
+    Tags = "billing,urgent",
+    FromTime = DateTimeOffset.Parse("2023-12-25T10:30:00Z"),
+    ToTime = DateTimeOffset.Parse("2023-12-26T10:30:00Z"),
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type PaginatedMessagesResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetErrorResponseModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ErrorResponseModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -4247,6 +5937,8 @@ catch (ApiException<GetMessagesError> ex)
 **OnSuccess**: <code>[PaginatedMessagesResponse](src/Ahasend/Models/PaginatedMessagesResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/Ahasend/Core/Exceptions/ApiException.cs)&lt;[GetMessagesError](src/Ahasend/Errors/GetMessagesError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;PaginatedMessagesResponse, GetMessagesError&gt;&gt; GetMessagesAsResult(GetMessagesRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -4311,6 +6003,40 @@ catch (ApiException<CreateRouteError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Routes.CreateRouteAsResult(new CreateRouteOperationRequest
+{
+    AccountId = Guid.Parse("00000000-0000-0000-0000-000000000000"),
+    IdempotencyKey = "user-12345-create-domain-20240101",
+    Body = new CreateRouteRequest
+    {
+        Name = "some example string",
+        Url = "https://example.com",
+        Recipient = "some example string",
+    },
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type CreatedRoute
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetErrorResponseModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ErrorResponseModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -4329,6 +6055,8 @@ catch (ApiException<CreateRouteError> ex)
 **OnSuccess**: <code>[CreatedRoute](src/Ahasend/Models/CreatedRoute.cs)</code>
 
 **OnError**: <code>[ApiException](src/Ahasend/Core/Exceptions/ApiException.cs)&lt;[CreateRouteError](src/Ahasend/Errors/CreateRouteError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;CreatedRoute, CreateRouteError&gt;&gt; CreateRouteAsResult(CreateRouteOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -4382,6 +6110,34 @@ catch (ApiException<DeleteRouteError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Routes.DeleteRouteAsResult(new DeleteRouteRequest
+{
+    AccountId = Guid.Parse("00000000-0000-0000-0000-000000000000"),
+    RouteId = Guid.Parse("00000000-0000-0000-0000-000000000000"),
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type SuccessResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetErrorResponseModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ErrorResponseModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -4400,6 +6156,8 @@ catch (ApiException<DeleteRouteError> ex)
 **OnSuccess**: <code>[SuccessResponse](src/Ahasend/Models/SuccessResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/Ahasend/Core/Exceptions/ApiException.cs)&lt;[DeleteRouteError](src/Ahasend/Errors/DeleteRouteError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;SuccessResponse, DeleteRouteError&gt;&gt; DeleteRouteAsResult(DeleteRouteRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -4453,6 +6211,34 @@ catch (ApiException<GetRouteError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Routes.GetRouteAsResult(new GetRouteRequest
+{
+    AccountId = Guid.Parse("00000000-0000-0000-0000-000000000000"),
+    RouteId = Guid.Parse("00000000-0000-0000-0000-000000000000"),
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type Route
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetErrorResponseModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ErrorResponseModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -4471,6 +6257,8 @@ catch (ApiException<GetRouteError> ex)
 **OnSuccess**: <code>[Route](src/Ahasend/Models/Route.cs)</code>
 
 **OnError**: <code>[ApiException](src/Ahasend/Core/Exceptions/ApiException.cs)&lt;[GetRouteError](src/Ahasend/Errors/GetRouteError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;Route, GetRouteError&gt;&gt; GetRouteAsResult(GetRouteRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -4524,6 +6312,33 @@ catch (ApiException<GetRoutesError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Routes.GetRoutesAsResult(new GetRoutesRequest
+{
+    AccountId = Guid.Parse("00000000-0000-0000-0000-000000000000"),
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type PaginatedRoutesResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetErrorResponseModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ErrorResponseModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -4542,6 +6357,8 @@ catch (ApiException<GetRoutesError> ex)
 **OnSuccess**: <code>[PaginatedRoutesResponse](src/Ahasend/Models/PaginatedRoutesResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/Ahasend/Core/Exceptions/ApiException.cs)&lt;[GetRoutesError](src/Ahasend/Errors/GetRoutesError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;PaginatedRoutesResponse, GetRoutesError&gt;&gt; GetRoutesAsResult(GetRoutesRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -4597,6 +6414,35 @@ catch (ApiException<UpdateRouteError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Routes.UpdateRouteAsResult(new UpdateRouteOperationRequest
+{
+    AccountId = Guid.Parse("00000000-0000-0000-0000-000000000000"),
+    RouteId = Guid.Parse("00000000-0000-0000-0000-000000000000"),
+    Body = new UpdateRouteRequest(),
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type Route
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetErrorResponseModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ErrorResponseModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -4615,6 +6461,8 @@ catch (ApiException<UpdateRouteError> ex)
 **OnSuccess**: <code>[Route](src/Ahasend/Models/Route.cs)</code>
 
 **OnError**: <code>[ApiException](src/Ahasend/Core/Exceptions/ApiException.cs)&lt;[UpdateRouteError](src/Ahasend/Errors/UpdateRouteError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;Route, UpdateRouteError&gt;&gt; UpdateRouteAsResult(UpdateRouteOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -4677,6 +6525,35 @@ catch (ApiException<CreateSmtpCredentialError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.SmtpCredentials.CreateSmtpCredentialAsResult(new CreateSmtpCredentialOperationRequest
+{
+    AccountId = Guid.Parse("00000000-0000-0000-0000-000000000000"),
+    IdempotencyKey = "user-12345-create-domain-20240101",
+    Body = new CreateSmtpCredentialRequest { Name = "some example string", Scope = Scope.Global },
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type CreatedSmtpCredential
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetErrorResponseModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ErrorResponseModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -4695,6 +6572,8 @@ catch (ApiException<CreateSmtpCredentialError> ex)
 **OnSuccess**: <code>[CreatedSmtpCredential](src/Ahasend/Models/CreatedSmtpCredential.cs)</code>
 
 **OnError**: <code>[ApiException](src/Ahasend/Core/Exceptions/ApiException.cs)&lt;[CreateSmtpCredentialError](src/Ahasend/Errors/CreateSmtpCredentialError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;CreatedSmtpCredential, CreateSmtpCredentialError&gt;&gt; CreateSmtpCredentialAsResult(CreateSmtpCredentialOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -4748,6 +6627,34 @@ catch (ApiException<DeleteSmtpCredentialError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.SmtpCredentials.DeleteSmtpCredentialAsResult(new DeleteSmtpCredentialRequest
+{
+    AccountId = Guid.Parse("00000000-0000-0000-0000-000000000000"),
+    SmtpCredentialId = Guid.Parse("00000000-0000-0000-0000-000000000000"),
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type SuccessResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetErrorResponseModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ErrorResponseModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -4766,6 +6673,8 @@ catch (ApiException<DeleteSmtpCredentialError> ex)
 **OnSuccess**: <code>[SuccessResponse](src/Ahasend/Models/SuccessResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/Ahasend/Core/Exceptions/ApiException.cs)&lt;[DeleteSmtpCredentialError](src/Ahasend/Errors/DeleteSmtpCredentialError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;SuccessResponse, DeleteSmtpCredentialError&gt;&gt; DeleteSmtpCredentialAsResult(DeleteSmtpCredentialRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -4819,6 +6728,34 @@ catch (ApiException<GetSmtpCredentialError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.SmtpCredentials.GetSmtpCredentialAsResult(new GetSmtpCredentialRequest
+{
+    AccountId = Guid.Parse("00000000-0000-0000-0000-000000000000"),
+    SmtpCredentialId = Guid.Parse("00000000-0000-0000-0000-000000000000"),
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type SmtpCredential
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetErrorResponseModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ErrorResponseModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -4837,6 +6774,8 @@ catch (ApiException<GetSmtpCredentialError> ex)
 **OnSuccess**: <code>[SmtpCredential](src/Ahasend/Models/SmtpCredential.cs)</code>
 
 **OnError**: <code>[ApiException](src/Ahasend/Core/Exceptions/ApiException.cs)&lt;[GetSmtpCredentialError](src/Ahasend/Errors/GetSmtpCredentialError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;SmtpCredential, GetSmtpCredentialError&gt;&gt; GetSmtpCredentialAsResult(GetSmtpCredentialRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -4890,6 +6829,33 @@ catch (ApiException<GetSmtpCredentialsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.SmtpCredentials.GetSmtpCredentialsAsResult(new GetSmtpCredentialsRequest
+{
+    AccountId = Guid.Parse("00000000-0000-0000-0000-000000000000"),
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type PaginatedSmtpCredentialsResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetErrorResponseModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ErrorResponseModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -4908,6 +6874,8 @@ catch (ApiException<GetSmtpCredentialsError> ex)
 **OnSuccess**: <code>[PaginatedSmtpCredentialsResponse](src/Ahasend/Models/PaginatedSmtpCredentialsResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/Ahasend/Core/Exceptions/ApiException.cs)&lt;[GetSmtpCredentialsError](src/Ahasend/Errors/GetSmtpCredentialsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;PaginatedSmtpCredentialsResponse, GetSmtpCredentialsError&gt;&gt; GetSmtpCredentialsAsResult(GetSmtpCredentialsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -4976,6 +6944,34 @@ catch (ApiException<GetBounceStatisticsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Statistics.GetBounceStatisticsAsResult(new GetBounceStatisticsRequest
+{
+    AccountId = Guid.Parse("00000000-0000-0000-0000-000000000000"),
+    RecipientDomains = "gmail.com,googlemail.com",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type BounceStatisticsResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetErrorResponseModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ErrorResponseModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -4994,6 +6990,8 @@ catch (ApiException<GetBounceStatisticsError> ex)
 **OnSuccess**: <code>[BounceStatisticsResponse](src/Ahasend/Models/BounceStatisticsResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/Ahasend/Core/Exceptions/ApiException.cs)&lt;[GetBounceStatisticsError](src/Ahasend/Errors/GetBounceStatisticsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;BounceStatisticsResponse, GetBounceStatisticsError&gt;&gt; GetBounceStatisticsAsResult(GetBounceStatisticsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -5058,6 +7056,34 @@ catch (ApiException<GetDeliverabilityStatisticsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Statistics.GetDeliverabilityStatisticsAsResult(new GetDeliverabilityStatisticsRequest
+{
+    AccountId = Guid.Parse("00000000-0000-0000-0000-000000000000"),
+    RecipientDomains = "gmail.com,googlemail.com",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type DeliverabilityStatisticsResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetErrorResponseModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ErrorResponseModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -5076,6 +7102,8 @@ catch (ApiException<GetDeliverabilityStatisticsError> ex)
 **OnSuccess**: <code>[DeliverabilityStatisticsResponse](src/Ahasend/Models/DeliverabilityStatisticsResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/Ahasend/Core/Exceptions/ApiException.cs)&lt;[GetDeliverabilityStatisticsError](src/Ahasend/Errors/GetDeliverabilityStatisticsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;DeliverabilityStatisticsResponse, GetDeliverabilityStatisticsError&gt;&gt; GetDeliverabilityStatisticsAsResult(GetDeliverabilityStatisticsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -5140,6 +7168,34 @@ catch (ApiException<GetDeliveryTimeStatisticsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Statistics.GetDeliveryTimeStatisticsAsResult(new GetDeliveryTimeStatisticsRequest
+{
+    AccountId = Guid.Parse("00000000-0000-0000-0000-000000000000"),
+    RecipientDomains = "gmail.com,googlemail.com",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type DeliveryTimeStatisticsResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetErrorResponseModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ErrorResponseModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -5158,6 +7214,8 @@ catch (ApiException<GetDeliveryTimeStatisticsError> ex)
 **OnSuccess**: <code>[DeliveryTimeStatisticsResponse](src/Ahasend/Models/DeliveryTimeStatisticsResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/Ahasend/Core/Exceptions/ApiException.cs)&lt;[GetDeliveryTimeStatisticsError](src/Ahasend/Errors/GetDeliveryTimeStatisticsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;DeliveryTimeStatisticsResponse, GetDeliveryTimeStatisticsError&gt;&gt; GetDeliveryTimeStatisticsAsResult(GetDeliveryTimeStatisticsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -5215,6 +7273,35 @@ catch (ApiException<CreateSubAccountError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Subaccounts.CreateSubAccountAsResult(new CreateSubAccountOperationRequest
+{
+    AccountId = Guid.Parse("00000000-0000-0000-0000-000000000000"),
+    IdempotencyKey = "user-12345-create-domain-20240101",
+    Body = new CreateSubAccountRequest { Name = "some example string", Website = "some example string" },
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type SubAccount
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetErrorResponseModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ErrorResponseModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -5233,6 +7320,8 @@ catch (ApiException<CreateSubAccountError> ex)
 **OnSuccess**: <code>[SubAccount](src/Ahasend/Models/SubAccount.cs)</code>
 
 **OnError**: <code>[ApiException](src/Ahasend/Core/Exceptions/ApiException.cs)&lt;[CreateSubAccountError](src/Ahasend/Errors/CreateSubAccountError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;SubAccount, CreateSubAccountError&gt;&gt; CreateSubAccountAsResult(CreateSubAccountOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -5293,6 +7382,36 @@ catch (ApiException<CreateSubAccountApiKeyError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Subaccounts.CreateSubAccountApiKeyAsResult(new CreateSubAccountApiKeyRequest
+{
+    AccountId = Guid.Parse("00000000-0000-0000-0000-000000000000"),
+    SubAccountId = Guid.Parse("00000000-0000-0000-0000-000000000000"),
+    IdempotencyKey = "user-12345-create-domain-20240101",
+    Body = new CreateApiKeyRequest { Label = "Bootstrap key", Scopes = ["messages:send:all", "domains:read"] },
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type V2AccountsSubAccountsApiKeysResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetErrorResponseModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ErrorResponseModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -5311,6 +7430,8 @@ catch (ApiException<CreateSubAccountApiKeyError> ex)
 **OnSuccess**: <code>[V2AccountsSubAccountsApiKeysResponse](src/Ahasend/Models/V2AccountsSubAccountsApiKeysResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/Ahasend/Core/Exceptions/ApiException.cs)&lt;[CreateSubAccountApiKeyError](src/Ahasend/Errors/CreateSubAccountApiKeyError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;V2AccountsSubAccountsApiKeysResponse, CreateSubAccountApiKeyError&gt;&gt; CreateSubAccountApiKeyAsResult(CreateSubAccountApiKeyRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -5363,6 +7484,34 @@ catch (ApiException<DeleteSubAccountError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Subaccounts.DeleteSubAccountAsResult(new DeleteSubAccountRequest
+{
+    AccountId = Guid.Parse("00000000-0000-0000-0000-000000000000"),
+    SubAccountId = Guid.Parse("00000000-0000-0000-0000-000000000000"),
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type SuccessResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetErrorResponseModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ErrorResponseModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -5381,6 +7530,8 @@ catch (ApiException<DeleteSubAccountError> ex)
 **OnSuccess**: <code>[SuccessResponse](src/Ahasend/Models/SuccessResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/Ahasend/Core/Exceptions/ApiException.cs)&lt;[DeleteSubAccountError](src/Ahasend/Errors/DeleteSubAccountError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;SuccessResponse, DeleteSubAccountError&gt;&gt; DeleteSubAccountAsResult(DeleteSubAccountRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -5434,6 +7585,35 @@ catch (ApiException<DeleteSubAccountApiKeyError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Subaccounts.DeleteSubAccountApiKeyAsResult(new DeleteSubAccountApiKeyRequest
+{
+    AccountId = Guid.Parse("00000000-0000-0000-0000-000000000000"),
+    SubAccountId = Guid.Parse("00000000-0000-0000-0000-000000000000"),
+    KeyId = Guid.Parse("00000000-0000-0000-0000-000000000000"),
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type SuccessResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetErrorResponseModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ErrorResponseModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -5452,6 +7632,8 @@ catch (ApiException<DeleteSubAccountApiKeyError> ex)
 **OnSuccess**: <code>[SuccessResponse](src/Ahasend/Models/SuccessResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/Ahasend/Core/Exceptions/ApiException.cs)&lt;[DeleteSubAccountApiKeyError](src/Ahasend/Errors/DeleteSubAccountApiKeyError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;SuccessResponse, DeleteSubAccountApiKeyError&gt;&gt; DeleteSubAccountApiKeyAsResult(DeleteSubAccountApiKeyRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -5504,6 +7686,34 @@ catch (ApiException<GetSubAccountError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Subaccounts.GetSubAccountAsResult(new GetSubAccountRequest
+{
+    AccountId = Guid.Parse("00000000-0000-0000-0000-000000000000"),
+    SubAccountId = Guid.Parse("00000000-0000-0000-0000-000000000000"),
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type SubAccount
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetErrorResponseModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ErrorResponseModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -5522,6 +7732,8 @@ catch (ApiException<GetSubAccountError> ex)
 **OnSuccess**: <code>[SubAccount](src/Ahasend/Models/SubAccount.cs)</code>
 
 **OnError**: <code>[ApiException](src/Ahasend/Core/Exceptions/ApiException.cs)&lt;[GetSubAccountError](src/Ahasend/Errors/GetSubAccountError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;SubAccount, GetSubAccountError&gt;&gt; GetSubAccountAsResult(GetSubAccountRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -5575,6 +7787,35 @@ catch (ApiException<GetSubAccountApiKeyError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Subaccounts.GetSubAccountApiKeyAsResult(new GetSubAccountApiKeyRequest
+{
+    AccountId = Guid.Parse("00000000-0000-0000-0000-000000000000"),
+    SubAccountId = Guid.Parse("00000000-0000-0000-0000-000000000000"),
+    KeyId = Guid.Parse("00000000-0000-0000-0000-000000000000"),
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ApiKeyModel
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetErrorResponseModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ErrorResponseModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -5593,6 +7834,8 @@ catch (ApiException<GetSubAccountApiKeyError> ex)
 **OnSuccess**: <code>[ApiKeyModel](src/Ahasend/Models/ApiKeyModel.cs)</code>
 
 **OnError**: <code>[ApiException](src/Ahasend/Core/Exceptions/ApiException.cs)&lt;[GetSubAccountApiKeyError](src/Ahasend/Errors/GetSubAccountApiKeyError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ApiKeyModel, GetSubAccountApiKeyError&gt;&gt; GetSubAccountApiKeyAsResult(GetSubAccountApiKeyRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -5644,6 +7887,33 @@ catch (ApiException<GetSubAccountsUsageError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Subaccounts.GetSubAccountsUsageAsResult(new GetSubAccountsUsageRequest
+{
+    AccountId = Guid.Parse("00000000-0000-0000-0000-000000000000"),
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type SubAccountUsageResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetErrorResponseModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ErrorResponseModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -5662,6 +7932,8 @@ catch (ApiException<GetSubAccountsUsageError> ex)
 **OnSuccess**: <code>[SubAccountUsageResponse](src/Ahasend/Models/SubAccountUsageResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/Ahasend/Core/Exceptions/ApiException.cs)&lt;[GetSubAccountsUsageError](src/Ahasend/Errors/GetSubAccountsUsageError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;SubAccountUsageResponse, GetSubAccountsUsageError&gt;&gt; GetSubAccountsUsageAsResult(GetSubAccountsUsageRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -5714,6 +7986,34 @@ catch (ApiException<ListSubAccountApiKeysError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Subaccounts.ListSubAccountApiKeysAsResult(new ListSubAccountApiKeysRequest
+{
+    AccountId = Guid.Parse("00000000-0000-0000-0000-000000000000"),
+    SubAccountId = Guid.Parse("00000000-0000-0000-0000-000000000000"),
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type PaginatedApiKeysResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetErrorResponseModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ErrorResponseModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -5732,6 +8032,8 @@ catch (ApiException<ListSubAccountApiKeysError> ex)
 **OnSuccess**: <code>[PaginatedApiKeysResponse](src/Ahasend/Models/PaginatedApiKeysResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/Ahasend/Core/Exceptions/ApiException.cs)&lt;[ListSubAccountApiKeysError](src/Ahasend/Errors/ListSubAccountApiKeysError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;PaginatedApiKeysResponse, ListSubAccountApiKeysError&gt;&gt; ListSubAccountApiKeysAsResult(ListSubAccountApiKeysRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -5783,6 +8085,33 @@ catch (ApiException<ListSubAccountsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Subaccounts.ListSubAccountsAsResult(new ListSubAccountsRequest
+{
+    AccountId = Guid.Parse("00000000-0000-0000-0000-000000000000"),
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type PaginatedSubAccountsResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetErrorResponseModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ErrorResponseModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -5801,6 +8130,8 @@ catch (ApiException<ListSubAccountsError> ex)
 **OnSuccess**: <code>[PaginatedSubAccountsResponse](src/Ahasend/Models/PaginatedSubAccountsResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/Ahasend/Core/Exceptions/ApiException.cs)&lt;[ListSubAccountsError](src/Ahasend/Errors/ListSubAccountsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;PaginatedSubAccountsResponse, ListSubAccountsError&gt;&gt; ListSubAccountsAsResult(ListSubAccountsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -5854,6 +8185,35 @@ catch (ApiException<SuspendSubAccountError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Subaccounts.SuspendSubAccountAsResult(new SuspendSubAccountOperationRequest
+{
+    AccountId = Guid.Parse("00000000-0000-0000-0000-000000000000"),
+    SubAccountId = Guid.Parse("00000000-0000-0000-0000-000000000000"),
+    Body = new SuspendSubAccountRequest { Reason = "some example string" },
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type SubAccount
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetErrorResponseModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ErrorResponseModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -5872,6 +8232,8 @@ catch (ApiException<SuspendSubAccountError> ex)
 **OnSuccess**: <code>[SubAccount](src/Ahasend/Models/SubAccount.cs)</code>
 
 **OnError**: <code>[ApiException](src/Ahasend/Core/Exceptions/ApiException.cs)&lt;[SuspendSubAccountError](src/Ahasend/Errors/SuspendSubAccountError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;SubAccount, SuspendSubAccountError&gt;&gt; SuspendSubAccountAsResult(SuspendSubAccountOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -5927,6 +8289,35 @@ catch (ApiException<UnpauseSubAccountDomainError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Subaccounts.UnpauseSubAccountDomainAsResult(new UnpauseSubAccountDomainRequest
+{
+    AccountId = Guid.Parse("00000000-0000-0000-0000-000000000000"),
+    SubAccountId = Guid.Parse("00000000-0000-0000-0000-000000000000"),
+    Domain = "example.com",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type Domain
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetErrorResponseModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ErrorResponseModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -5945,6 +8336,8 @@ catch (ApiException<UnpauseSubAccountDomainError> ex)
 **OnSuccess**: <code>[Domain](src/Ahasend/Models/Domain.cs)</code>
 
 **OnError**: <code>[ApiException](src/Ahasend/Core/Exceptions/ApiException.cs)&lt;[UnpauseSubAccountDomainError](src/Ahasend/Errors/UnpauseSubAccountDomainError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;Domain, UnpauseSubAccountDomainError&gt;&gt; UnpauseSubAccountDomainAsResult(UnpauseSubAccountDomainRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -5997,6 +8390,34 @@ catch (ApiException<UnsuspendSubAccountError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Subaccounts.UnsuspendSubAccountAsResult(new UnsuspendSubAccountRequest
+{
+    AccountId = Guid.Parse("00000000-0000-0000-0000-000000000000"),
+    SubAccountId = Guid.Parse("00000000-0000-0000-0000-000000000000"),
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type SubAccount
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetErrorResponseModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ErrorResponseModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -6015,6 +8436,8 @@ catch (ApiException<UnsuspendSubAccountError> ex)
 **OnSuccess**: <code>[SubAccount](src/Ahasend/Models/SubAccount.cs)</code>
 
 **OnError**: <code>[ApiException](src/Ahasend/Core/Exceptions/ApiException.cs)&lt;[UnsuspendSubAccountError](src/Ahasend/Errors/UnsuspendSubAccountError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;SubAccount, UnsuspendSubAccountError&gt;&gt; UnsuspendSubAccountAsResult(UnsuspendSubAccountRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -6068,6 +8491,35 @@ catch (ApiException<UpdateSubAccountError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Subaccounts.UpdateSubAccountAsResult(new UpdateSubAccountOperationRequest
+{
+    AccountId = Guid.Parse("00000000-0000-0000-0000-000000000000"),
+    SubAccountId = Guid.Parse("00000000-0000-0000-0000-000000000000"),
+    Body = new UpdateSubAccountRequest { Name = "some example string" },
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type SubAccount
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetErrorResponseModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ErrorResponseModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -6086,6 +8538,8 @@ catch (ApiException<UpdateSubAccountError> ex)
 **OnSuccess**: <code>[SubAccount](src/Ahasend/Models/SubAccount.cs)</code>
 
 **OnError**: <code>[ApiException](src/Ahasend/Core/Exceptions/ApiException.cs)&lt;[UpdateSubAccountError](src/Ahasend/Errors/UpdateSubAccountError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;SubAccount, UpdateSubAccountError&gt;&gt; UpdateSubAccountAsResult(UpdateSubAccountOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -6140,6 +8594,36 @@ catch (ApiException<UpdateSubAccountApiKeyError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Subaccounts.UpdateSubAccountApiKeyAsResult(new UpdateSubAccountApiKeyRequest
+{
+    AccountId = Guid.Parse("00000000-0000-0000-0000-000000000000"),
+    SubAccountId = Guid.Parse("00000000-0000-0000-0000-000000000000"),
+    KeyId = Guid.Parse("00000000-0000-0000-0000-000000000000"),
+    Body = new UpdateApiKeyRequest { Label = "Updated bootstrap key" },
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ApiKeyModel
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetErrorResponseModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ErrorResponseModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -6158,6 +8642,8 @@ catch (ApiException<UpdateSubAccountApiKeyError> ex)
 **OnSuccess**: <code>[ApiKeyModel](src/Ahasend/Models/ApiKeyModel.cs)</code>
 
 **OnError**: <code>[ApiException](src/Ahasend/Core/Exceptions/ApiException.cs)&lt;[UpdateSubAccountApiKeyError](src/Ahasend/Errors/UpdateSubAccountApiKeyError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ApiKeyModel, UpdateSubAccountApiKeyError&gt;&gt; UpdateSubAccountApiKeyAsResult(UpdateSubAccountApiKeyRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -6224,6 +8710,39 @@ catch (ApiException<CreateSuppressionError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Suppressions.CreateSuppressionAsResult(new CreateSuppressionOperationRequest
+{
+    AccountId = Guid.Parse("00000000-0000-0000-0000-000000000000"),
+    IdempotencyKey = "user-12345-create-domain-20240101",
+    Body = new CreateSuppressionRequest
+    {
+        Email = "user@example.com",
+        ExpiresAt = DateTimeOffset.Parse("2024-01-15T09:30:00Z"),
+    },
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type CreateSuppressionResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetErrorResponseModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ErrorResponseModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -6242,6 +8761,8 @@ catch (ApiException<CreateSuppressionError> ex)
 **OnSuccess**: <code>[CreateSuppressionResponse](src/Ahasend/Models/CreateSuppressionResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/Ahasend/Core/Exceptions/ApiException.cs)&lt;[CreateSuppressionError](src/Ahasend/Errors/CreateSuppressionError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;CreateSuppressionResponse, CreateSuppressionError&gt;&gt; CreateSuppressionAsResult(CreateSuppressionOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -6299,6 +8820,33 @@ catch (ApiException<DeleteAllSuppressionsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Suppressions.DeleteAllSuppressionsAsResult(new DeleteAllSuppressionsRequest
+{
+    AccountId = Guid.Parse("00000000-0000-0000-0000-000000000000"),
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type SuccessResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetErrorResponseModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ErrorResponseModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -6317,6 +8865,8 @@ catch (ApiException<DeleteAllSuppressionsError> ex)
 **OnSuccess**: <code>[SuccessResponse](src/Ahasend/Models/SuccessResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/Ahasend/Core/Exceptions/ApiException.cs)&lt;[DeleteAllSuppressionsError](src/Ahasend/Errors/DeleteAllSuppressionsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;SuccessResponse, DeleteAllSuppressionsError&gt;&gt; DeleteAllSuppressionsAsResult(DeleteAllSuppressionsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -6373,6 +8923,34 @@ catch (ApiException<DeleteSuppressionError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Suppressions.DeleteSuppressionAsResult(new DeleteSuppressionRequest
+{
+    AccountId = Guid.Parse("00000000-0000-0000-0000-000000000000"),
+    Email = "user@example.com",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type SuccessResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetErrorResponseModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ErrorResponseModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -6391,6 +8969,8 @@ catch (ApiException<DeleteSuppressionError> ex)
 **OnSuccess**: <code>[SuccessResponse](src/Ahasend/Models/SuccessResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/Ahasend/Core/Exceptions/ApiException.cs)&lt;[DeleteSuppressionError](src/Ahasend/Errors/DeleteSuppressionError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;SuccessResponse, DeleteSuppressionError&gt;&gt; DeleteSuppressionAsResult(DeleteSuppressionRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -6451,6 +9031,33 @@ catch (ApiException<GetSuppressionsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Suppressions.GetSuppressionsAsResult(new GetSuppressionsRequest
+{
+    AccountId = Guid.Parse("00000000-0000-0000-0000-000000000000"),
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type PaginatedSuppressionsResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetErrorResponseModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ErrorResponseModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -6469,6 +9076,8 @@ catch (ApiException<GetSuppressionsError> ex)
 **OnSuccess**: <code>[PaginatedSuppressionsResponse](src/Ahasend/Models/PaginatedSuppressionsResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/Ahasend/Core/Exceptions/ApiException.cs)&lt;[GetSuppressionsError](src/Ahasend/Errors/GetSuppressionsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;PaginatedSuppressionsResponse, GetSuppressionsError&gt;&gt; GetSuppressionsAsResult(GetSuppressionsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -6539,6 +9148,35 @@ catch (ApiException<CreateTemplateError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Templates.CreateTemplateAsResult(new CreateTemplateOperationRequest
+{
+    AccountId = Guid.Parse("00000000-0000-0000-0000-000000000000"),
+    IdempotencyKey = "user-12345-create-domain-20240101",
+    Body = new CreateTemplateRequest { Name = "some example string" },
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type Template
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetErrorResponseModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ErrorResponseModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -6557,6 +9195,8 @@ catch (ApiException<CreateTemplateError> ex)
 **OnSuccess**: <code>[Template](src/Ahasend/Models/Template.cs)</code>
 
 **OnError**: <code>[ApiException](src/Ahasend/Core/Exceptions/ApiException.cs)&lt;[CreateTemplateError](src/Ahasend/Errors/CreateTemplateError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;Template, CreateTemplateError&gt;&gt; CreateTemplateAsResult(CreateTemplateOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -6610,6 +9250,34 @@ catch (ApiException<DeleteTemplateError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Templates.DeleteTemplateAsResult(new DeleteTemplateRequest
+{
+    AccountId = Guid.Parse("00000000-0000-0000-0000-000000000000"),
+    TemplateId = Guid.Parse("00000000-0000-0000-0000-000000000000"),
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type SuccessResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetErrorResponseModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ErrorResponseModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -6628,6 +9296,8 @@ catch (ApiException<DeleteTemplateError> ex)
 **OnSuccess**: <code>[SuccessResponse](src/Ahasend/Models/SuccessResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/Ahasend/Core/Exceptions/ApiException.cs)&lt;[DeleteTemplateError](src/Ahasend/Errors/DeleteTemplateError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;SuccessResponse, DeleteTemplateError&gt;&gt; DeleteTemplateAsResult(DeleteTemplateRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -6682,6 +9352,34 @@ catch (ApiException<DiscardTemplateDraftError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Templates.DiscardTemplateDraftAsResult(new DiscardTemplateDraftRequest
+{
+    AccountId = Guid.Parse("00000000-0000-0000-0000-000000000000"),
+    TemplateId = Guid.Parse("00000000-0000-0000-0000-000000000000"),
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type Template
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetErrorResponseModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ErrorResponseModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -6700,6 +9398,8 @@ catch (ApiException<DiscardTemplateDraftError> ex)
 **OnSuccess**: <code>[Template](src/Ahasend/Models/Template.cs)</code>
 
 **OnError**: <code>[ApiException](src/Ahasend/Core/Exceptions/ApiException.cs)&lt;[DiscardTemplateDraftError](src/Ahasend/Errors/DiscardTemplateDraftError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;Template, DiscardTemplateDraftError&gt;&gt; DiscardTemplateDraftAsResult(DiscardTemplateDraftRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -6756,6 +9456,34 @@ catch (ApiException<GetTemplateError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Templates.GetTemplateAsResult(new GetTemplateRequest
+{
+    AccountId = Guid.Parse("00000000-0000-0000-0000-000000000000"),
+    TemplateId = Guid.Parse("00000000-0000-0000-0000-000000000000"),
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type Template
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetErrorResponseModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ErrorResponseModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -6774,6 +9502,8 @@ catch (ApiException<GetTemplateError> ex)
 **OnSuccess**: <code>[Template](src/Ahasend/Models/Template.cs)</code>
 
 **OnError**: <code>[ApiException](src/Ahasend/Core/Exceptions/ApiException.cs)&lt;[GetTemplateError](src/Ahasend/Errors/GetTemplateError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;Template, GetTemplateError&gt;&gt; GetTemplateAsResult(GetTemplateRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -6831,6 +9561,34 @@ catch (ApiException<GetTemplateDraftError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Templates.GetTemplateDraftAsResult(new GetTemplateDraftRequest
+{
+    AccountId = Guid.Parse("00000000-0000-0000-0000-000000000000"),
+    TemplateId = Guid.Parse("00000000-0000-0000-0000-000000000000"),
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type TemplateDraft
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetErrorResponseModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ErrorResponseModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -6849,6 +9607,8 @@ catch (ApiException<GetTemplateDraftError> ex)
 **OnSuccess**: <code>[TemplateDraft](src/Ahasend/Models/TemplateDraft.cs)</code>
 
 **OnError**: <code>[ApiException](src/Ahasend/Core/Exceptions/ApiException.cs)&lt;[GetTemplateDraftError](src/Ahasend/Errors/GetTemplateDraftError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;TemplateDraft, GetTemplateDraftError&gt;&gt; GetTemplateDraftAsResult(GetTemplateDraftRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -6902,6 +9662,35 @@ catch (ApiException<GetTemplateVersionError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Templates.GetTemplateVersionAsResult(new GetTemplateVersionRequest
+{
+    AccountId = Guid.Parse("00000000-0000-0000-0000-000000000000"),
+    TemplateId = Guid.Parse("00000000-0000-0000-0000-000000000000"),
+    VersionId = Guid.Parse("00000000-0000-0000-0000-000000000000"),
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type TemplateVersionDetail
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetErrorResponseModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ErrorResponseModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -6920,6 +9709,8 @@ catch (ApiException<GetTemplateVersionError> ex)
 **OnSuccess**: <code>[TemplateVersionDetail](src/Ahasend/Models/TemplateVersionDetail.cs)</code>
 
 **OnError**: <code>[ApiException](src/Ahasend/Core/Exceptions/ApiException.cs)&lt;[GetTemplateVersionError](src/Ahasend/Errors/GetTemplateVersionError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;TemplateVersionDetail, GetTemplateVersionError&gt;&gt; GetTemplateVersionAsResult(GetTemplateVersionRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -6975,6 +9766,34 @@ catch (ApiException<ListTemplateVersionsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Templates.ListTemplateVersionsAsResult(new ListTemplateVersionsRequest
+{
+    AccountId = Guid.Parse("00000000-0000-0000-0000-000000000000"),
+    TemplateId = Guid.Parse("00000000-0000-0000-0000-000000000000"),
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type TemplateVersionsResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetErrorResponseModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ErrorResponseModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -6993,6 +9812,8 @@ catch (ApiException<ListTemplateVersionsError> ex)
 **OnSuccess**: <code>[TemplateVersionsResponse](src/Ahasend/Models/TemplateVersionsResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/Ahasend/Core/Exceptions/ApiException.cs)&lt;[ListTemplateVersionsError](src/Ahasend/Errors/ListTemplateVersionsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;TemplateVersionsResponse, ListTemplateVersionsError&gt;&gt; ListTemplateVersionsAsResult(ListTemplateVersionsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -7050,6 +9871,33 @@ catch (ApiException<ListTemplatesError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Templates.ListTemplatesAsResult(new ListTemplatesRequest
+{
+    AccountId = Guid.Parse("00000000-0000-0000-0000-000000000000"),
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type PaginatedTemplatesResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetErrorResponseModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ErrorResponseModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -7068,6 +9916,8 @@ catch (ApiException<ListTemplatesError> ex)
 **OnSuccess**: <code>[PaginatedTemplatesResponse](src/Ahasend/Models/PaginatedTemplatesResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/Ahasend/Core/Exceptions/ApiException.cs)&lt;[ListTemplatesError](src/Ahasend/Errors/ListTemplatesError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;PaginatedTemplatesResponse, ListTemplatesError&gt;&gt; ListTemplatesAsResult(ListTemplatesRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -7127,6 +9977,35 @@ catch (ApiException<PublishTemplateError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Templates.PublishTemplateAsResult(new PublishTemplateRequest
+{
+    AccountId = Guid.Parse("00000000-0000-0000-0000-000000000000"),
+    TemplateId = Guid.Parse("00000000-0000-0000-0000-000000000000"),
+    IdempotencyKey = "user-12345-create-domain-20240101",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type Template
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetErrorResponseModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ErrorResponseModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -7145,6 +10024,8 @@ catch (ApiException<PublishTemplateError> ex)
 **OnSuccess**: <code>[Template](src/Ahasend/Models/Template.cs)</code>
 
 **OnError**: <code>[ApiException](src/Ahasend/Core/Exceptions/ApiException.cs)&lt;[PublishTemplateError](src/Ahasend/Errors/PublishTemplateError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;Template, PublishTemplateError&gt;&gt; PublishTemplateAsResult(PublishTemplateRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -7202,6 +10083,36 @@ catch (ApiException<RestoreTemplateVersionError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Templates.RestoreTemplateVersionAsResult(new RestoreTemplateVersionOperationRequest
+{
+    AccountId = Guid.Parse("00000000-0000-0000-0000-000000000000"),
+    TemplateId = Guid.Parse("00000000-0000-0000-0000-000000000000"),
+    VersionId = Guid.Parse("00000000-0000-0000-0000-000000000000"),
+    IdempotencyKey = "user-12345-create-domain-20240101",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type Template
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetErrorResponseModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ErrorResponseModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -7220,6 +10131,8 @@ catch (ApiException<RestoreTemplateVersionError> ex)
 **OnSuccess**: <code>[Template](src/Ahasend/Models/Template.cs)</code>
 
 **OnError**: <code>[ApiException](src/Ahasend/Core/Exceptions/ApiException.cs)&lt;[RestoreTemplateVersionError](src/Ahasend/Errors/RestoreTemplateVersionError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;Template, RestoreTemplateVersionError&gt;&gt; RestoreTemplateVersionAsResult(RestoreTemplateVersionOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -7289,6 +10202,36 @@ catch (ApiException<UpdateTemplateError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Templates.UpdateTemplateAsResult(new UpdateTemplateOperationRequest
+{
+    AccountId = Guid.Parse("00000000-0000-0000-0000-000000000000"),
+    TemplateId = Guid.Parse("00000000-0000-0000-0000-000000000000"),
+    IdempotencyKey = "user-12345-create-domain-20240101",
+    Body = new UpdateTemplateRequest(),
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type Template
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetErrorResponseModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ErrorResponseModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -7307,6 +10250,8 @@ catch (ApiException<UpdateTemplateError> ex)
 **OnSuccess**: <code>[Template](src/Ahasend/Models/Template.cs)</code>
 
 **OnError**: <code>[ApiException](src/Ahasend/Core/Exceptions/ApiException.cs)&lt;[UpdateTemplateError](src/Ahasend/Errors/UpdateTemplateError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;Template, UpdateTemplateError&gt;&gt; UpdateTemplateAsResult(UpdateTemplateOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -7359,6 +10304,30 @@ catch (ApiException<PingError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Utility.PingAsResult();
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type SuccessResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetErrorResponseModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ErrorResponseModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Response
 
 <dl>
@@ -7367,6 +10336,8 @@ catch (ApiException<PingError> ex)
 **OnSuccess**: <code>[SuccessResponse](src/Ahasend/Models/SuccessResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/Ahasend/Core/Exceptions/ApiException.cs)&lt;[PingError](src/Ahasend/Errors/PingError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;SuccessResponse, PingError&gt;&gt; PingAsResult(RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -7433,6 +10404,40 @@ catch (ApiException<CreateWebhookError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.WebhooksApi.CreateWebhookAsResult(new CreateWebhookOperationRequest
+{
+    AccountId = Guid.Parse("00000000-0000-0000-0000-000000000000"),
+    IdempotencyKey = "user-12345-create-domain-20240101",
+    Body = new CreateWebhookRequest
+    {
+        Name = "some example string",
+        Url = "https://example.com",
+        Scope = ScopeAhaSendApiV2WebhooksApi.Global,
+    },
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type CreatedWebhook
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetErrorResponseModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ErrorResponseModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -7451,6 +10456,8 @@ catch (ApiException<CreateWebhookError> ex)
 **OnSuccess**: <code>[CreatedWebhook](src/Ahasend/Models/CreatedWebhook.cs)</code>
 
 **OnError**: <code>[ApiException](src/Ahasend/Core/Exceptions/ApiException.cs)&lt;[CreateWebhookError](src/Ahasend/Errors/CreateWebhookError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;CreatedWebhook, CreateWebhookError&gt;&gt; CreateWebhookAsResult(CreateWebhookOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -7504,6 +10511,34 @@ catch (ApiException<DeleteWebhookError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.WebhooksApi.DeleteWebhookAsResult(new DeleteWebhookRequest
+{
+    AccountId = Guid.Parse("00000000-0000-0000-0000-000000000000"),
+    WebhookId = Guid.Parse("00000000-0000-0000-0000-000000000000"),
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type SuccessResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetErrorResponseModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ErrorResponseModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -7522,6 +10557,8 @@ catch (ApiException<DeleteWebhookError> ex)
 **OnSuccess**: <code>[SuccessResponse](src/Ahasend/Models/SuccessResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/Ahasend/Core/Exceptions/ApiException.cs)&lt;[DeleteWebhookError](src/Ahasend/Errors/DeleteWebhookError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;SuccessResponse, DeleteWebhookError&gt;&gt; DeleteWebhookAsResult(DeleteWebhookRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -7575,6 +10612,34 @@ catch (ApiException<GetWebhookError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.WebhooksApi.GetWebhookAsResult(new GetWebhookRequest
+{
+    AccountId = Guid.Parse("00000000-0000-0000-0000-000000000000"),
+    WebhookId = Guid.Parse("00000000-0000-0000-0000-000000000000"),
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type Webhook
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetErrorResponseModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ErrorResponseModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -7593,6 +10658,8 @@ catch (ApiException<GetWebhookError> ex)
 **OnSuccess**: <code>[Webhook](src/Ahasend/Models/Webhook.cs)</code>
 
 **OnError**: <code>[ApiException](src/Ahasend/Core/Exceptions/ApiException.cs)&lt;[GetWebhookError](src/Ahasend/Errors/GetWebhookError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;Webhook, GetWebhookError&gt;&gt; GetWebhookAsResult(GetWebhookRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -7654,6 +10721,33 @@ catch (ApiException<GetWebhooksError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.WebhooksApi.GetWebhooksAsResult(new GetWebhooksRequest
+{
+    AccountId = Guid.Parse("00000000-0000-0000-0000-000000000000"),
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type PaginatedWebhooksResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetErrorResponseModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ErrorResponseModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -7672,6 +10766,8 @@ catch (ApiException<GetWebhooksError> ex)
 **OnSuccess**: <code>[PaginatedWebhooksResponse](src/Ahasend/Models/PaginatedWebhooksResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/Ahasend/Core/Exceptions/ApiException.cs)&lt;[GetWebhooksError](src/Ahasend/Errors/GetWebhooksError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;PaginatedWebhooksResponse, GetWebhooksError&gt;&gt; GetWebhooksAsResult(GetWebhooksRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -7735,6 +10831,35 @@ catch (ApiException<UpdateWebhookError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.WebhooksApi.UpdateWebhookAsResult(new UpdateWebhookOperationRequest
+{
+    AccountId = Guid.Parse("00000000-0000-0000-0000-000000000000"),
+    WebhookId = Guid.Parse("00000000-0000-0000-0000-000000000000"),
+    Body = new UpdateWebhookRequest(),
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type Webhook
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetErrorResponseModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ErrorResponseModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -7753,6 +10878,8 @@ catch (ApiException<UpdateWebhookError> ex)
 **OnSuccess**: <code>[Webhook](src/Ahasend/Models/Webhook.cs)</code>
 
 **OnError**: <code>[ApiException](src/Ahasend/Core/Exceptions/ApiException.cs)&lt;[UpdateWebhookError](src/Ahasend/Errors/UpdateWebhookError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;Webhook, UpdateWebhookError&gt;&gt; UpdateWebhookAsResult(UpdateWebhookOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>

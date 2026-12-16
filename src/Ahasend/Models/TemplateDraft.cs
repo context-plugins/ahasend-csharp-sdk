@@ -16,8 +16,9 @@ public record TemplateDraft
     /// <summary>
     /// Object type identifier
     /// </summary>
+    [JsonInclude]
     [JsonPropertyName("object")]
-    public string Object { get; } = "template_draft";
+    public string Object { get; private init; } = "template_draft";
 
     /// <summary>
     /// The template the draft belongs to

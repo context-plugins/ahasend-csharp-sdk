@@ -11,8 +11,9 @@ public record Route
     /// <summary>
     /// Object type identifier
     /// </summary>
+    [JsonInclude]
     [JsonPropertyName("object")]
-    public string Object { get; } = "route";
+    public string Object { get; private init; } = "route";
 
     /// <summary>
     /// Unique identifier for the route

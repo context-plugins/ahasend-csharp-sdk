@@ -12,6 +12,7 @@ Accessor: `client.CampaignTemplates` · Source: `src/Ahasend/Api/CampaignTemplat
 - **Signature**: `CreateCampaignTemplate(CreateCampaignTemplateOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `AccountId`, `Body`
 - **Returns**: `CampaignTemplate`
+- **Result**: `Task<ApiResult<CampaignTemplate, CreateCampaignTemplateError>> CreateCampaignTemplateAsResult(CreateCampaignTemplateOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<CreateCampaignTemplateError>` — **Case A (typed)**
 - **Error accessors**: `TryGetErrorResponseModel([NotNullWhen(true)] out ErrorResponseModel? value)` [400, 401, 403, 409, 422, 429, 500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -29,6 +30,7 @@ Accessor: `client.CampaignTemplates` · Source: `src/Ahasend/Api/CampaignTemplat
 - **Signature**: `DeleteCampaignTemplate(DeleteCampaignTemplateRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `AccountId`, `TemplateId`
 - **Returns**: `SuccessResponse`
+- **Result**: `Task<ApiResult<SuccessResponse, DeleteCampaignTemplateError>> DeleteCampaignTemplateAsResult(DeleteCampaignTemplateRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<DeleteCampaignTemplateError>` — **Case A (typed)**
 - **Error accessors**: `TryGetErrorResponseModel([NotNullWhen(true)] out ErrorResponseModel? value)` [400, 401, 403, 404, 429, 500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -45,6 +47,7 @@ Accessor: `client.CampaignTemplates` · Source: `src/Ahasend/Api/CampaignTemplat
 - **Signature**: `GetCampaignTemplate(GetCampaignTemplateRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `AccountId`, `TemplateId`
 - **Returns**: `CampaignTemplate`
+- **Result**: `Task<ApiResult<CampaignTemplate, GetCampaignTemplateError>> GetCampaignTemplateAsResult(GetCampaignTemplateRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<GetCampaignTemplateError>` — **Case A (typed)**
 - **Error accessors**: `TryGetErrorResponseModel([NotNullWhen(true)] out ErrorResponseModel? value)` [400, 401, 403, 404, 429, 500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -62,6 +65,7 @@ Accessor: `client.CampaignTemplates` · Source: `src/Ahasend/Api/CampaignTemplat
   - required: `AccountId`
 - **Query params (wire ← C#)**: `limit` ← `Limit`, `after` ← `After`, `before` ← `Before`
 - **Returns**: `PaginatedCampaignTemplatesResponse`
+- **Result**: `Task<ApiResult<PaginatedCampaignTemplatesResponse, ListCampaignTemplatesError>> ListCampaignTemplatesAsResult(ListCampaignTemplatesRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<ListCampaignTemplatesError>` — **Case A (typed)**
 - **Error accessors**: `TryGetErrorResponseModel([NotNullWhen(true)] out ErrorResponseModel? value)` [400, 401, 403, 429, 500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -78,6 +82,7 @@ Accessor: `client.CampaignTemplates` · Source: `src/Ahasend/Api/CampaignTemplat
 - **Signature**: `UpdateCampaignTemplate(UpdateCampaignTemplateOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `AccountId`, `TemplateId`, `Body`
 - **Returns**: `CampaignTemplate`
+- **Result**: `Task<ApiResult<CampaignTemplate, UpdateCampaignTemplateError>> UpdateCampaignTemplateAsResult(UpdateCampaignTemplateOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<UpdateCampaignTemplateError>` — **Case A (typed)**
 - **Error accessors**: `TryGetErrorResponseModel([NotNullWhen(true)] out ErrorResponseModel? value)` [400, 401, 403, 404, 409, 422, 429, 500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 

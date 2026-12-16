@@ -10,8 +10,9 @@ public record CreateSingleMessageResponse
     /// <summary>
     /// Object type identifier
     /// </summary>
+    [JsonInclude]
     [JsonPropertyName("object")]
-    public string Object { get; } = "message";
+    public string Object { get; private init; } = "message";
 
     /// <summary>
     /// Message ID (null if the message was not sent)

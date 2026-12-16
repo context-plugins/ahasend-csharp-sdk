@@ -11,8 +11,9 @@ public record TemplateVersionsResponse
     /// <summary>
     /// Object type identifier
     /// </summary>
+    [JsonInclude]
     [JsonPropertyName("object")]
-    public string Object { get; } = "list";
+    public string Object { get; private init; } = "list";
 
     /// <summary>
     /// The template's versions, newest first. A template keeps its 50 most recent versions, so the list is not paginated.

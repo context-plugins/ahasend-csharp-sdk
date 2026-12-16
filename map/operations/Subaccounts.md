@@ -12,6 +12,7 @@ Accessor: `client.Subaccounts` · Source: `src/Ahasend/Api/Subaccounts.cs` · 14
 - **Signature**: `CreateSubAccount(CreateSubAccountOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `AccountId`, `Body`
 - **Returns**: `SubAccount`
+- **Result**: `Task<ApiResult<SubAccount, CreateSubAccountError>> CreateSubAccountAsResult(CreateSubAccountOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<CreateSubAccountError>` — **Case A (typed)**
 - **Error accessors**: `TryGetErrorResponseModel([NotNullWhen(true)] out ErrorResponseModel? value)` [400, 401, 403, 404, 409, 422, 500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -29,6 +30,7 @@ Accessor: `client.Subaccounts` · Source: `src/Ahasend/Api/Subaccounts.cs` · 14
 - **Signature**: `CreateSubAccountApiKey(CreateSubAccountApiKeyRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `AccountId`, `SubAccountId`, `Body`
 - **Returns**: `V2AccountsSubAccountsApiKeysResponse`
+- **Result**: `Task<ApiResult<V2AccountsSubAccountsApiKeysResponse, CreateSubAccountApiKeyError>> CreateSubAccountApiKeyAsResult(CreateSubAccountApiKeyRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<CreateSubAccountApiKeyError>` — **Case A (typed)**
 - **Error accessors**: `TryGetErrorResponseModel([NotNullWhen(true)] out ErrorResponseModel? value)` [400, 401, 403, 404, 409, 422, 500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -46,6 +48,7 @@ Accessor: `client.Subaccounts` · Source: `src/Ahasend/Api/Subaccounts.cs` · 14
 - **Signature**: `DeleteSubAccount(DeleteSubAccountRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `AccountId`, `SubAccountId`
 - **Returns**: `SuccessResponse`
+- **Result**: `Task<ApiResult<SuccessResponse, DeleteSubAccountError>> DeleteSubAccountAsResult(DeleteSubAccountRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<DeleteSubAccountError>` — **Case A (typed)**
 - **Error accessors**: `TryGetErrorResponseModel([NotNullWhen(true)] out ErrorResponseModel? value)` [400, 401, 403, 404, 500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -62,6 +65,7 @@ Accessor: `client.Subaccounts` · Source: `src/Ahasend/Api/Subaccounts.cs` · 14
 - **Signature**: `DeleteSubAccountApiKey(DeleteSubAccountApiKeyRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `AccountId`, `SubAccountId`, `KeyId`
 - **Returns**: `SuccessResponse`
+- **Result**: `Task<ApiResult<SuccessResponse, DeleteSubAccountApiKeyError>> DeleteSubAccountApiKeyAsResult(DeleteSubAccountApiKeyRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<DeleteSubAccountApiKeyError>` — **Case A (typed)**
 - **Error accessors**: `TryGetErrorResponseModel([NotNullWhen(true)] out ErrorResponseModel? value)` [400, 401, 403, 404, 500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -78,6 +82,7 @@ Accessor: `client.Subaccounts` · Source: `src/Ahasend/Api/Subaccounts.cs` · 14
 - **Signature**: `GetSubAccount(GetSubAccountRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `AccountId`, `SubAccountId`
 - **Returns**: `SubAccount`
+- **Result**: `Task<ApiResult<SubAccount, GetSubAccountError>> GetSubAccountAsResult(GetSubAccountRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<GetSubAccountError>` — **Case A (typed)**
 - **Error accessors**: `TryGetErrorResponseModel([NotNullWhen(true)] out ErrorResponseModel? value)` [400, 401, 403, 404, 500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -94,6 +99,7 @@ Accessor: `client.Subaccounts` · Source: `src/Ahasend/Api/Subaccounts.cs` · 14
 - **Signature**: `GetSubAccountApiKey(GetSubAccountApiKeyRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `AccountId`, `SubAccountId`, `KeyId`
 - **Returns**: `ApiKeyModel`
+- **Result**: `Task<ApiResult<ApiKeyModel, GetSubAccountApiKeyError>> GetSubAccountApiKeyAsResult(GetSubAccountApiKeyRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<GetSubAccountApiKeyError>` — **Case A (typed)**
 - **Error accessors**: `TryGetErrorResponseModel([NotNullWhen(true)] out ErrorResponseModel? value)` [400, 401, 403, 404, 500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -110,6 +116,7 @@ Accessor: `client.Subaccounts` · Source: `src/Ahasend/Api/Subaccounts.cs` · 14
 - **Signature**: `GetSubAccountsUsage(GetSubAccountsUsageRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `AccountId`
 - **Returns**: `SubAccountUsageResponse`
+- **Result**: `Task<ApiResult<SubAccountUsageResponse, GetSubAccountsUsageError>> GetSubAccountsUsageAsResult(GetSubAccountsUsageRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<GetSubAccountsUsageError>` — **Case A (typed)**
 - **Error accessors**: `TryGetErrorResponseModel([NotNullWhen(true)] out ErrorResponseModel? value)` [400, 401, 403, 404, 500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -127,6 +134,7 @@ Accessor: `client.Subaccounts` · Source: `src/Ahasend/Api/Subaccounts.cs` · 14
   - required: `AccountId`, `SubAccountId`
 - **Query params (wire ← C#)**: `limit` ← `Limit`, `after` ← `After`, `before` ← `Before`
 - **Returns**: `PaginatedApiKeysResponse`
+- **Result**: `Task<ApiResult<PaginatedApiKeysResponse, ListSubAccountApiKeysError>> ListSubAccountApiKeysAsResult(ListSubAccountApiKeysRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<ListSubAccountApiKeysError>` — **Case A (typed)**
 - **Error accessors**: `TryGetErrorResponseModel([NotNullWhen(true)] out ErrorResponseModel? value)` [400, 401, 403, 404, 500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -144,6 +152,7 @@ Accessor: `client.Subaccounts` · Source: `src/Ahasend/Api/Subaccounts.cs` · 14
   - required: `AccountId`
 - **Query params (wire ← C#)**: `limit` ← `Limit`, `after` ← `After`, `before` ← `Before`
 - **Returns**: `PaginatedSubAccountsResponse`
+- **Result**: `Task<ApiResult<PaginatedSubAccountsResponse, ListSubAccountsError>> ListSubAccountsAsResult(ListSubAccountsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<ListSubAccountsError>` — **Case A (typed)**
 - **Error accessors**: `TryGetErrorResponseModel([NotNullWhen(true)] out ErrorResponseModel? value)` [400, 401, 403, 404, 500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -160,6 +169,7 @@ Accessor: `client.Subaccounts` · Source: `src/Ahasend/Api/Subaccounts.cs` · 14
 - **Signature**: `SuspendSubAccount(SuspendSubAccountOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `AccountId`, `SubAccountId`, `Body`
 - **Returns**: `SubAccount`
+- **Result**: `Task<ApiResult<SubAccount, SuspendSubAccountError>> SuspendSubAccountAsResult(SuspendSubAccountOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<SuspendSubAccountError>` — **Case A (typed)**
 - **Error accessors**: `TryGetErrorResponseModel([NotNullWhen(true)] out ErrorResponseModel? value)` [400, 401, 403, 404, 500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -177,6 +187,7 @@ Accessor: `client.Subaccounts` · Source: `src/Ahasend/Api/Subaccounts.cs` · 14
 - **Signature**: `UnpauseSubAccountDomain(UnpauseSubAccountDomainRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `AccountId`, `SubAccountId`, `Domain`
 - **Returns**: `Domain`
+- **Result**: `Task<ApiResult<Domain, UnpauseSubAccountDomainError>> UnpauseSubAccountDomainAsResult(UnpauseSubAccountDomainRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<UnpauseSubAccountDomainError>` — **Case A (typed)**
 - **Error accessors**: `TryGetErrorResponseModel([NotNullWhen(true)] out ErrorResponseModel? value)` [400, 401, 403, 404, 500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -193,6 +204,7 @@ Accessor: `client.Subaccounts` · Source: `src/Ahasend/Api/Subaccounts.cs` · 14
 - **Signature**: `UnsuspendSubAccount(UnsuspendSubAccountRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `AccountId`, `SubAccountId`
 - **Returns**: `SubAccount`
+- **Result**: `Task<ApiResult<SubAccount, UnsuspendSubAccountError>> UnsuspendSubAccountAsResult(UnsuspendSubAccountRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<UnsuspendSubAccountError>` — **Case A (typed)**
 - **Error accessors**: `TryGetErrorResponseModel([NotNullWhen(true)] out ErrorResponseModel? value)` [400, 401, 403, 404, 500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -209,6 +221,7 @@ Accessor: `client.Subaccounts` · Source: `src/Ahasend/Api/Subaccounts.cs` · 14
 - **Signature**: `UpdateSubAccount(UpdateSubAccountOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `AccountId`, `SubAccountId`, `Body`
 - **Returns**: `SubAccount`
+- **Result**: `Task<ApiResult<SubAccount, UpdateSubAccountError>> UpdateSubAccountAsResult(UpdateSubAccountOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<UpdateSubAccountError>` — **Case A (typed)**
 - **Error accessors**: `TryGetErrorResponseModel([NotNullWhen(true)] out ErrorResponseModel? value)` [400, 401, 403, 404, 500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -226,6 +239,7 @@ Accessor: `client.Subaccounts` · Source: `src/Ahasend/Api/Subaccounts.cs` · 14
 - **Signature**: `UpdateSubAccountApiKey(UpdateSubAccountApiKeyRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `AccountId`, `SubAccountId`, `KeyId`, `Body`
 - **Returns**: `ApiKeyModel`
+- **Result**: `Task<ApiResult<ApiKeyModel, UpdateSubAccountApiKeyError>> UpdateSubAccountApiKeyAsResult(UpdateSubAccountApiKeyRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<UpdateSubAccountApiKeyError>` — **Case A (typed)**
 - **Error accessors**: `TryGetErrorResponseModel([NotNullWhen(true)] out ErrorResponseModel? value)` [400, 401, 403, 404, 500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 

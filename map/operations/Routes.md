@@ -12,6 +12,7 @@ Accessor: `client.Routes` · Source: `src/Ahasend/Api/Routes.cs` · 5 operations
 - **Signature**: `CreateRoute(CreateRouteOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `AccountId`, `Body`
 - **Returns**: `CreatedRoute`
+- **Result**: `Task<ApiResult<CreatedRoute, CreateRouteError>> CreateRouteAsResult(CreateRouteOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<CreateRouteError>` — **Case A (typed)**
 - **Error accessors**: `TryGetErrorResponseModel([NotNullWhen(true)] out ErrorResponseModel? value)` [400, 401, 403, 409, 422, 500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -29,6 +30,7 @@ Accessor: `client.Routes` · Source: `src/Ahasend/Api/Routes.cs` · 5 operations
 - **Signature**: `DeleteRoute(DeleteRouteRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `AccountId`, `RouteId`
 - **Returns**: `SuccessResponse`
+- **Result**: `Task<ApiResult<SuccessResponse, DeleteRouteError>> DeleteRouteAsResult(DeleteRouteRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<DeleteRouteError>` — **Case A (typed)**
 - **Error accessors**: `TryGetErrorResponseModel([NotNullWhen(true)] out ErrorResponseModel? value)` [400, 401, 403, 404, 500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -45,6 +47,7 @@ Accessor: `client.Routes` · Source: `src/Ahasend/Api/Routes.cs` · 5 operations
 - **Signature**: `GetRoute(GetRouteRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `AccountId`, `RouteId`
 - **Returns**: `Route`
+- **Result**: `Task<ApiResult<Route, GetRouteError>> GetRouteAsResult(GetRouteRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<GetRouteError>` — **Case A (typed)**
 - **Error accessors**: `TryGetErrorResponseModel([NotNullWhen(true)] out ErrorResponseModel? value)` [400, 401, 403, 404, 500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -62,6 +65,7 @@ Accessor: `client.Routes` · Source: `src/Ahasend/Api/Routes.cs` · 5 operations
   - required: `AccountId`
 - **Query params (wire ← C#)**: `domain` ← `Domain`, `limit` ← `Limit`, `after` ← `After`, `before` ← `Before`
 - **Returns**: `PaginatedRoutesResponse`
+- **Result**: `Task<ApiResult<PaginatedRoutesResponse, GetRoutesError>> GetRoutesAsResult(GetRoutesRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<GetRoutesError>` — **Case A (typed)**
 - **Error accessors**: `TryGetErrorResponseModel([NotNullWhen(true)] out ErrorResponseModel? value)` [400, 401, 403, 500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -78,6 +82,7 @@ Accessor: `client.Routes` · Source: `src/Ahasend/Api/Routes.cs` · 5 operations
 - **Signature**: `UpdateRoute(UpdateRouteOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `AccountId`, `RouteId`, `Body`
 - **Returns**: `Route`
+- **Result**: `Task<ApiResult<Route, UpdateRouteError>> UpdateRouteAsResult(UpdateRouteOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<UpdateRouteError>` — **Case A (typed)**
 - **Error accessors**: `TryGetErrorResponseModel([NotNullWhen(true)] out ErrorResponseModel? value)` [400, 401, 403, 404, 500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 

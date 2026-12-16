@@ -12,6 +12,7 @@ Accessor: `client.Campaigns` · Source: `src/Ahasend/Api/Campaigns.cs` · 11 ope
 - **Signature**: `CreateCampaign(CreateCampaignOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `AccountId`, `Body`
 - **Returns**: `Campaign`
+- **Result**: `Task<ApiResult<Campaign, CreateCampaignError>> CreateCampaignAsResult(CreateCampaignOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<CreateCampaignError>` — **Case A (typed)**
 - **Error accessors**: `TryGetErrorResponseModel([NotNullWhen(true)] out ErrorResponseModel? value)` [400, 401, 403, 409, 422, 429, 500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -29,6 +30,7 @@ Accessor: `client.Campaigns` · Source: `src/Ahasend/Api/Campaigns.cs` · 11 ope
 - **Signature**: `DeleteCampaign(DeleteCampaignRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `AccountId`, `CampaignId`
 - **Returns**: `SuccessResponse`
+- **Result**: `Task<ApiResult<SuccessResponse, DeleteCampaignError>> DeleteCampaignAsResult(DeleteCampaignRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<DeleteCampaignError>` — **Case A (typed)**
 - **Error accessors**: `TryGetErrorResponseModel([NotNullWhen(true)] out ErrorResponseModel? value)` [400, 401, 403, 404, 409, 429, 500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -45,6 +47,7 @@ Accessor: `client.Campaigns` · Source: `src/Ahasend/Api/Campaigns.cs` · 11 ope
 - **Signature**: `DuplicateCampaign(DuplicateCampaignOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `AccountId`, `CampaignId`
 - **Returns**: `Campaign`
+- **Result**: `Task<ApiResult<Campaign, DuplicateCampaignError>> DuplicateCampaignAsResult(DuplicateCampaignOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<DuplicateCampaignError>` — **Case A (typed)**
 - **Error accessors**: `TryGetErrorResponseModel([NotNullWhen(true)] out ErrorResponseModel? value)` [400, 401, 403, 404, 409, 422, 429, 500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -62,6 +65,7 @@ Accessor: `client.Campaigns` · Source: `src/Ahasend/Api/Campaigns.cs` · 11 ope
 - **Signature**: `GetCampaign(GetCampaignRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `AccountId`, `CampaignId`
 - **Returns**: `Campaign`
+- **Result**: `Task<ApiResult<Campaign, GetCampaignError>> GetCampaignAsResult(GetCampaignRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<GetCampaignError>` — **Case A (typed)**
 - **Error accessors**: `TryGetErrorResponseModel([NotNullWhen(true)] out ErrorResponseModel? value)` [400, 401, 403, 404, 429, 500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -78,6 +82,7 @@ Accessor: `client.Campaigns` · Source: `src/Ahasend/Api/Campaigns.cs` · 11 ope
 - **Signature**: `GetCampaignStats(GetCampaignStatsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `AccountId`, `CampaignId`
 - **Returns**: `CampaignStats`
+- **Result**: `Task<ApiResult<CampaignStats, GetCampaignStatsError>> GetCampaignStatsAsResult(GetCampaignStatsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<GetCampaignStatsError>` — **Case A (typed)**
 - **Error accessors**: `TryGetErrorResponseModel([NotNullWhen(true)] out ErrorResponseModel? value)` [400, 401, 403, 404, 429, 500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -95,6 +100,7 @@ Accessor: `client.Campaigns` · Source: `src/Ahasend/Api/Campaigns.cs` · 11 ope
   - required: `AccountId`, `CampaignId`
 - **Query params (wire ← C#)**: `status` ← `Status`, `bounce_classification` ← `BounceClassification`, `limit` ← `Limit`, `after` ← `After`, `before` ← `Before`
 - **Returns**: `PaginatedCampaignRecipientsResponse`
+- **Result**: `Task<ApiResult<PaginatedCampaignRecipientsResponse, ListCampaignRecipientsError>> ListCampaignRecipientsAsResult(ListCampaignRecipientsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<ListCampaignRecipientsError>` — **Case A (typed)**
 - **Error accessors**: `TryGetErrorResponseModel([NotNullWhen(true)] out ErrorResponseModel? value)` [400, 401, 403, 404, 429, 500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -112,6 +118,7 @@ Accessor: `client.Campaigns` · Source: `src/Ahasend/Api/Campaigns.cs` · 11 ope
   - required: `AccountId`
 - **Query params (wire ← C#)**: `status` ← `Status`, `limit` ← `Limit`, `after` ← `After`, `before` ← `Before`
 - **Returns**: `PaginatedCampaignsResponse`
+- **Result**: `Task<ApiResult<PaginatedCampaignsResponse, ListCampaignsError>> ListCampaignsAsResult(ListCampaignsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<ListCampaignsError>` — **Case A (typed)**
 - **Error accessors**: `TryGetErrorResponseModel([NotNullWhen(true)] out ErrorResponseModel? value)` [400, 401, 403, 429, 500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -129,6 +136,7 @@ Accessor: `client.Campaigns` · Source: `src/Ahasend/Api/Campaigns.cs` · 11 ope
 - **Signature**: `SendCampaign(SendCampaignOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `AccountId`, `CampaignId`
 - **Returns**: `CampaignSend`
+- **Result**: `Task<ApiResult<CampaignSend, SendCampaignError>> SendCampaignAsResult(SendCampaignOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<SendCampaignError>` — **Case A (typed)**
 - **Error accessors**: `TryGetCampaignNotReady([NotNullWhen(true)] out CampaignNotReady? value)` [400] · `TryGetErrorResponseModel([NotNullWhen(true)] out ErrorResponseModel? value)` [401, 403, 404, 409, 422, 429, 500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -147,6 +155,7 @@ Accessor: `client.Campaigns` · Source: `src/Ahasend/Api/Campaigns.cs` · 11 ope
 - **Signature**: `TestCampaign(TestCampaignOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `AccountId`, `CampaignId`, `Body`
 - **Returns**: `CampaignTest`
+- **Result**: `Task<ApiResult<CampaignTest, TestCampaignError>> TestCampaignAsResult(TestCampaignOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<TestCampaignError>` — **Case A (typed)**
 - **Error accessors**: `TryGetCampaignNotReady([NotNullWhen(true)] out CampaignNotReady? value)` [400] · `TryGetErrorResponseModel([NotNullWhen(true)] out ErrorResponseModel? value)` [401, 403, 404, 409, 422, 429, 500, 502, 503] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -165,6 +174,7 @@ Accessor: `client.Campaigns` · Source: `src/Ahasend/Api/Campaigns.cs` · 11 ope
 - **Signature**: `UnscheduleCampaign(UnscheduleCampaignRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `AccountId`, `CampaignId`
 - **Returns**: `Campaign`
+- **Result**: `Task<ApiResult<Campaign, UnscheduleCampaignError>> UnscheduleCampaignAsResult(UnscheduleCampaignRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<UnscheduleCampaignError>` — **Case A (typed)**
 - **Error accessors**: `TryGetErrorResponseModel([NotNullWhen(true)] out ErrorResponseModel? value)` [400, 401, 403, 404, 409, 422, 429, 500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -181,6 +191,7 @@ Accessor: `client.Campaigns` · Source: `src/Ahasend/Api/Campaigns.cs` · 11 ope
 - **Signature**: `UpdateCampaign(UpdateCampaignOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `AccountId`, `CampaignId`, `Body`
 - **Returns**: `Campaign`
+- **Result**: `Task<ApiResult<Campaign, UpdateCampaignError>> UpdateCampaignAsResult(UpdateCampaignOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<UpdateCampaignError>` — **Case A (typed)**
 - **Error accessors**: `TryGetErrorResponseModel([NotNullWhen(true)] out ErrorResponseModel? value)` [400, 401, 403, 404, 409, 422, 429, 500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 

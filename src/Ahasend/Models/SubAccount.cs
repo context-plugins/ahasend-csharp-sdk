@@ -12,8 +12,9 @@ public record SubAccount
     /// <summary>
     /// Object type identifier
     /// </summary>
+    [JsonInclude]
     [JsonPropertyName("object")]
-    public string Object { get; } = "sub_account";
+    public string Object { get; private init; } = "sub_account";
 
     /// <summary>
     /// Unique identifier for the sub account

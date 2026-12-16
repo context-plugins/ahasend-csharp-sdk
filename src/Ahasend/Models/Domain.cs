@@ -12,8 +12,9 @@ public record Domain
     /// <summary>
     /// Object type identifier
     /// </summary>
+    [JsonInclude]
     [JsonPropertyName("object")]
-    public string Object { get; } = "domain";
+    public string Object { get; private init; } = "domain";
 
     /// <summary>
     /// Unique identifier for the domain

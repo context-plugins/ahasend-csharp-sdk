@@ -13,8 +13,9 @@ public record CampaignTemplate
     /// <summary>
     /// Object type identifier
     /// </summary>
+    [JsonInclude]
     [JsonPropertyName("object")]
-    public string Object { get; } = "campaign_template";
+    public string Object { get; private init; } = "campaign_template";
 
     /// <summary>
     /// Campaign template ID

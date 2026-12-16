@@ -13,6 +13,7 @@ Accessor: `client.EmailApi` · Source: `src/Ahasend/Api/EmailApi.cs` · 1 operat
 - **Signature**: `SendEmail(SendEmailRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Body`
 - **Returns**: `SuccessfulResponse`
+- **Result**: `Task<ApiResult<SuccessfulResponse, SendEmailError>> SendEmailAsResult(SendEmailRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<SendEmailError>` — **Case A (typed)**
 - **Error accessors**: `TryGetBadRequestResponse([NotNullWhen(true)] out BadRequestResponse? value)` [400] · `TryGetAccessDeniedResponse([NotNullWhen(true)] out AccessDeniedResponse? value)` [403] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 

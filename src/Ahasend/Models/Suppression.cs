@@ -11,8 +11,9 @@ public record Suppression
     /// <summary>
     /// Object type identifier
     /// </summary>
+    [JsonInclude]
     [JsonPropertyName("object")]
-    public string Object { get; } = "suppression";
+    public string Object { get; private init; } = "suppression";
 
     /// <summary>
     /// Unique identifier for the suppression

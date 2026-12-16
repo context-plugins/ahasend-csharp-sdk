@@ -14,8 +14,9 @@ public record CreatedWebhook
     /// <summary>
     /// Object type identifier
     /// </summary>
+    [JsonInclude]
     [JsonPropertyName("object")]
-    public string Object { get; } = "webhook";
+    public string Object { get; private init; } = "webhook";
 
     /// <summary>
     /// Unique identifier for the webhook

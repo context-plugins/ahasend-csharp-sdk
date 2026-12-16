@@ -7,8 +7,9 @@ namespace Ahasend.Models;
 
 public record PaginatedContactListsResponse
 {
+    [JsonInclude]
     [JsonPropertyName("object")]
-    public string Object { get; } = "list";
+    public string Object { get; private init; } = "list";
 
     [JsonPropertyName("data")]
     public required IReadOnlyList<ContactList> Data

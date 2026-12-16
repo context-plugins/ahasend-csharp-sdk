@@ -11,8 +11,9 @@ public record PaginatedSmtpCredentialsResponse
     /// <summary>
     /// Object type identifier
     /// </summary>
+    [JsonInclude]
     [JsonPropertyName("object")]
-    public string Object { get; } = "list";
+    public string Object { get; private init; } = "list";
 
     /// <summary>
     /// Array of SMTP credentials

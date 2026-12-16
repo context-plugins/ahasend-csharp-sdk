@@ -15,8 +15,9 @@ public record ListContactBatchListContactResult
     /// <summary>
     /// Object type identifier
     /// </summary>
+    [JsonInclude]
     [JsonPropertyName("object")]
-    public string Object { get; } = "list_contact";
+    public string Object { get; private init; } = "list_contact";
 
     /// <summary>
     /// The list this membership is on

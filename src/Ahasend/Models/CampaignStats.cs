@@ -16,8 +16,9 @@ public record CampaignStats
     /// <summary>
     /// Object type identifier
     /// </summary>
+    [JsonInclude]
     [JsonPropertyName("object")]
-    public string Object { get; } = "campaign_stats";
+    public string Object { get; private init; } = "campaign_stats";
 
     /// <summary>
     /// Campaign ID

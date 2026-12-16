@@ -10,8 +10,9 @@ public record Account
     /// <summary>
     /// Object type identifier
     /// </summary>
+    [JsonInclude]
     [JsonPropertyName("object")]
-    public string Object { get; } = "account";
+    public string Object { get; private init; } = "account";
 
     /// <summary>
     /// Unique identifier for the account

@@ -8,8 +8,9 @@ namespace Ahasend.Models;
 
 public record BatchUpsertContactsResponse
 {
+    [JsonInclude]
     [JsonPropertyName("object")]
-    public string Object { get; } = "list";
+    public string Object { get; private init; } = "list";
 
     [JsonPropertyName("created")]
     [Minimum(0)]

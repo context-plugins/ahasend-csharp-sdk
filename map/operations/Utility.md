@@ -11,6 +11,7 @@ Accessor: `client.Utility` · Source: `src/Ahasend/Api/Utility.cs` · 1 operatio
 - **Auth**: `options.BearerAuth`
 - **Signature**: `Ping(RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Returns**: `SuccessResponse`
+- **Result**: `Task<ApiResult<SuccessResponse, PingError>> PingAsResult(RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<PingError>` — **Case A (typed)**
 - **Error accessors**: `TryGetErrorResponseModel([NotNullWhen(true)] out ErrorResponseModel? value)` [400, 401, 403, 500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 

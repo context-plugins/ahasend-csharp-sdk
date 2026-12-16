@@ -12,6 +12,7 @@ Accessor: `client.SmtpCredentials` · Source: `src/Ahasend/Api/SmtpCredentials.c
 - **Signature**: `CreateSmtpCredential(CreateSmtpCredentialOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `AccountId`, `Body`
 - **Returns**: `CreatedSmtpCredential`
+- **Result**: `Task<ApiResult<CreatedSmtpCredential, CreateSmtpCredentialError>> CreateSmtpCredentialAsResult(CreateSmtpCredentialOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<CreateSmtpCredentialError>` — **Case A (typed)**
 - **Error accessors**: `TryGetErrorResponseModel([NotNullWhen(true)] out ErrorResponseModel? value)` [400, 401, 403, 409, 422, 500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -29,6 +30,7 @@ Accessor: `client.SmtpCredentials` · Source: `src/Ahasend/Api/SmtpCredentials.c
 - **Signature**: `DeleteSmtpCredential(DeleteSmtpCredentialRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `AccountId`, `SmtpCredentialId`
 - **Returns**: `SuccessResponse`
+- **Result**: `Task<ApiResult<SuccessResponse, DeleteSmtpCredentialError>> DeleteSmtpCredentialAsResult(DeleteSmtpCredentialRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<DeleteSmtpCredentialError>` — **Case A (typed)**
 - **Error accessors**: `TryGetErrorResponseModel([NotNullWhen(true)] out ErrorResponseModel? value)` [400, 401, 403, 404, 500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -45,6 +47,7 @@ Accessor: `client.SmtpCredentials` · Source: `src/Ahasend/Api/SmtpCredentials.c
 - **Signature**: `GetSmtpCredential(GetSmtpCredentialRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `AccountId`, `SmtpCredentialId`
 - **Returns**: `SmtpCredential`
+- **Result**: `Task<ApiResult<SmtpCredential, GetSmtpCredentialError>> GetSmtpCredentialAsResult(GetSmtpCredentialRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<GetSmtpCredentialError>` — **Case A (typed)**
 - **Error accessors**: `TryGetErrorResponseModel([NotNullWhen(true)] out ErrorResponseModel? value)` [400, 401, 403, 404, 500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -62,6 +65,7 @@ Accessor: `client.SmtpCredentials` · Source: `src/Ahasend/Api/SmtpCredentials.c
   - required: `AccountId`
 - **Query params (wire ← C#)**: `limit` ← `Limit`, `after` ← `After`, `before` ← `Before`
 - **Returns**: `PaginatedSmtpCredentialsResponse`
+- **Result**: `Task<ApiResult<PaginatedSmtpCredentialsResponse, GetSmtpCredentialsError>> GetSmtpCredentialsAsResult(GetSmtpCredentialsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<GetSmtpCredentialsError>` — **Case A (typed)**
 - **Error accessors**: `TryGetErrorResponseModel([NotNullWhen(true)] out ErrorResponseModel? value)` [400, 401, 403, 500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 

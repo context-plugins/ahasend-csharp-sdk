@@ -11,8 +11,9 @@ public record V2AccountsApiKeysResponse
     /// <summary>
     /// Object type identifier
     /// </summary>
+    [JsonInclude]
     [JsonPropertyName("object")]
-    public string Object { get; } = "api_key";
+    public string Object { get; private init; } = "api_key";
 
     /// <summary>
     /// Unique identifier for the API key

@@ -12,6 +12,7 @@ Accessor: `client.WebhooksApi` · Source: `src/Ahasend/Api/WebhooksApi.cs` · 5 
 - **Signature**: `CreateWebhook(CreateWebhookOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `AccountId`, `Body`
 - **Returns**: `CreatedWebhook`
+- **Result**: `Task<ApiResult<CreatedWebhook, CreateWebhookError>> CreateWebhookAsResult(CreateWebhookOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<CreateWebhookError>` — **Case A (typed)**
 - **Error accessors**: `TryGetErrorResponseModel([NotNullWhen(true)] out ErrorResponseModel? value)` [400, 401, 403, 409, 422, 500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -29,6 +30,7 @@ Accessor: `client.WebhooksApi` · Source: `src/Ahasend/Api/WebhooksApi.cs` · 5 
 - **Signature**: `DeleteWebhook(DeleteWebhookRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `AccountId`, `WebhookId`
 - **Returns**: `SuccessResponse`
+- **Result**: `Task<ApiResult<SuccessResponse, DeleteWebhookError>> DeleteWebhookAsResult(DeleteWebhookRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<DeleteWebhookError>` — **Case A (typed)**
 - **Error accessors**: `TryGetErrorResponseModel([NotNullWhen(true)] out ErrorResponseModel? value)` [400, 401, 403, 404, 500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -45,6 +47,7 @@ Accessor: `client.WebhooksApi` · Source: `src/Ahasend/Api/WebhooksApi.cs` · 5 
 - **Signature**: `GetWebhook(GetWebhookRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `AccountId`, `WebhookId`
 - **Returns**: `Webhook`
+- **Result**: `Task<ApiResult<Webhook, GetWebhookError>> GetWebhookAsResult(GetWebhookRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<GetWebhookError>` — **Case A (typed)**
 - **Error accessors**: `TryGetErrorResponseModel([NotNullWhen(true)] out ErrorResponseModel? value)` [400, 401, 403, 404, 500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -62,6 +65,7 @@ Accessor: `client.WebhooksApi` · Source: `src/Ahasend/Api/WebhooksApi.cs` · 5 
   - required: `AccountId`
 - **Query params (wire ← C#)**: `enabled` ← `Enabled`, `on_reception` ← `OnReception`, `on_delivered` ← `OnDelivered`, `on_transient_error` ← `OnTransientError`, `on_failed` ← `OnFailed`, `on_bounced` ← `OnBounced`, `on_suppressed` ← `OnSuppressed`, `on_opened` ← `OnOpened`, `on_clicked` ← `OnClicked`, `on_suppression_created` ← `OnSuppressionCreated`, `on_dns_error` ← `OnDnsError`, `limit` ← `Limit`, `after` ← `After`, `before` ← `Before`
 - **Returns**: `PaginatedWebhooksResponse`
+- **Result**: `Task<ApiResult<PaginatedWebhooksResponse, GetWebhooksError>> GetWebhooksAsResult(GetWebhooksRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<GetWebhooksError>` — **Case A (typed)**
 - **Error accessors**: `TryGetErrorResponseModel([NotNullWhen(true)] out ErrorResponseModel? value)` [400, 401, 403, 500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -78,6 +82,7 @@ Accessor: `client.WebhooksApi` · Source: `src/Ahasend/Api/WebhooksApi.cs` · 5 
 - **Signature**: `UpdateWebhook(UpdateWebhookOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `AccountId`, `WebhookId`, `Body`
 - **Returns**: `Webhook`
+- **Result**: `Task<ApiResult<Webhook, UpdateWebhookError>> UpdateWebhookAsResult(UpdateWebhookOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<UpdateWebhookError>` — **Case A (typed)**
 - **Error accessors**: `TryGetErrorResponseModel([NotNullWhen(true)] out ErrorResponseModel? value)` [400, 401, 403, 404, 500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 

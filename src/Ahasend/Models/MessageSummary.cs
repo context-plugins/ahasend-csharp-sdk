@@ -14,8 +14,9 @@ public record MessageSummary
     /// <summary>
     /// Object type identifier
     /// </summary>
+    [JsonInclude]
     [JsonPropertyName("object")]
-    public string Object { get; } = "message";
+    public string Object { get; private init; } = "message";
 
     /// <summary>
     /// When the message was created

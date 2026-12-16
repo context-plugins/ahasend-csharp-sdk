@@ -28,8 +28,9 @@ public record SubAccountUsageResponse
     /// <summary>
     /// Method used to allocate the pooled parent invoice cost
     /// </summary>
+    [JsonInclude]
     [JsonPropertyName("allocation_method")]
-    public string AllocationMethod { get; } = "proportional";
+    public string AllocationMethod { get; private init; } = "proportional";
 
     /// <summary>
     /// Disclaimer explaining that allocated cost is not standalone sub-account pricing

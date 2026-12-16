@@ -19,8 +19,9 @@ public record ContactAhaSendApiV2ListsApi
     /// <summary>
     /// Object type identifier
     /// </summary>
+    [JsonInclude]
     [JsonPropertyName("object")]
-    public string Object { get; } = "contact";
+    public string Object { get; private init; } = "contact";
 
     /// <summary>
     /// Unique identifier for the contact

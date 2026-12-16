@@ -11,8 +11,9 @@ public record TemplateVersionDetail
     /// <summary>
     /// Object type identifier
     /// </summary>
+    [JsonInclude]
     [JsonPropertyName("object")]
-    public string Object { get; } = "template_version";
+    public string Object { get; private init; } = "template_version";
 
     /// <summary>
     /// Version ID
